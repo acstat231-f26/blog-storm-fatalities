@@ -58,8 +58,8 @@ damages_numeric <- storms |>
 damages <- damages_numeric |>
   group_by(EVENT_TYPE2, STATE, YEAR) |>
   summarize(
-    total_property = sum(result_property),
-    total_crops = sum(result_crops)
+    total_property = sum(result_property, na.rm = TRUE),
+    total_crops = sum(result_crops, na.rm = TRUE)
     #per_month_property = total_property/12,
     #per_month_crops = total_crops/12
   ) 
@@ -79,8 +79,8 @@ total_damages_year <- damages_numeric |>
 damages_state <- damages_numeric |>
   group_by(STATE, EVENT_TYPE2) |>
   summarize(
-    total_property = sum(result_property),
-    total_crops = sum(result_crops)
+    total_property = sum(result_property, na.rm = TRUE),
+    total_crops = sum(result_crops, na.rm = TRUE)
   )
 ```
 
@@ -286,19 +286,24 @@ ggplotly(damage_year_graph)
 #total property damage per state, showing which storms are causing this
 
 #determining states with highest property damage
-state_damage <- damages_state |>
-  filter(!is.na(total_property)) |>
+order_state_damage <- damages_state |>
   filter_out(total_property == "0") |>
   group_by(STATE) |>
   summarize(
     sum = sum(total_property)
   )|>
   arrange(desc(sum))
+
   
 damages_state_graph_1 <- damages_state |>
-  filter(!is.na(total_property)) |>
   filter_out(total_property == "0") |>
-  select()
+  filter(STATE %in% c("PUERTO RICO", "TEXAS", "NORTH CAROLINA",
+                      "LOUISIANA", "ALABAMA", "TENNESSEE", "FLORIDA", 
+                      "GEORGIA", "OKLAHOMA", "ILLINOIS", "ARKANSAS",
+                      "MISSISSIPPI", "KANSAS", "MISSOURI", "CALIFORNIA",
+                      "NEW MEXICO", "MINNESOTA", "NEW JERSEY", "UTAH", "OHIO",
+                      "MICHIGAN", "INDIANA", "IOWA", "PENNSYLVANIA", "WISCONSIN",
+                      "MARYLAND")) |>
   ggplot(aes(x = STATE, y = total_property, fill = EVENT_TYPE2)) +
   geom_col(position = "stack") +
   scale_fill_viridis_d() +
@@ -311,8 +316,14 @@ damages_state_graph_1 <- damages_state |>
 ggplotly(damages_state_graph_1)
 
 damages_state_graph_2 <- damages_state |>
-  filter(!is.na(total_property)) |>
   filter_out(total_property == "0") |>
+  filter(STATE %in% c("NEW YORK", "VERMONT", "NEBRASKA", "SOUTH CAROLINA", 
+                      "WASHINGTON", "COLORADO", "WEST VIRGINIA", "VIRGINIA",
+                      "ARIZONA", "SOUTH DAKOTA", "GULF OF MEXICO", "NORTH DAKOTA",
+                      "OREGON", "ALASKA", "MAINE", "NEVADA", "WYOMING",
+                      "NEW HAMPSHIRE", "CONNETICUT", "IDAHO", "MONTANA",
+                      "HAWAII", "RHODE ISLAND", "DISTRICT OF COLUMBIA",
+                      "KENTUCKY", "MASSACHUSETTS")) |>
   ggplot(aes(x = STATE, y = total_property, fill = EVENT_TYPE2)) +
   geom_col(position = "stack") +
   scale_fill_viridis_d() +
