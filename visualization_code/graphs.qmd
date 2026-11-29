@@ -104,7 +104,7 @@ debris_flow_low_graph <- damages |>
   filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
-  scale_fill_manual(values = state_colors) +
+  #scale_fill_manual(values = state_colors) +
   ylim(0, 80000000) +
   labs(
     x = "Year",
@@ -121,7 +121,7 @@ debris_flow_high_graph <- damages |>
   filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
-  scale_fill_manual(values = state_colors) +
+  #scale_fill_manual(values = state_colors) +
   labs(
     x = "Year",
     y = "Total Cost of Property Damage",
@@ -138,7 +138,7 @@ floods_low_graph <- damages |>
   filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point()+
-  scale_fill_manual(values = state_colors) +
+  #scale_fill_manual(values = state_colors) +
   ylim(0, 600000000) +
   labs(
     x = "Year",
@@ -156,7 +156,7 @@ floods_high_graph <- damages |>
   filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
-  scale_fill_manual(values = state_colors) +
+  #scale_fill_manual(values = state_colors) +
   labs(
     x = "Year",
     y = "Total Cost of Property Damage",
@@ -172,7 +172,7 @@ rain_low_graph <- damages |>
   filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
-  scale_fill_manual(values = state_colors) +
+  #scale_fill_manual(values = state_colors) +
   ylim(0, 200000) +
   labs(
     x = "Year",
@@ -189,7 +189,7 @@ rain_high_graph <- damages |>
   filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
-  scale_fill_manual(values = state_colors) +
+  #scale_fill_manual(values = state_colors) +
   labs(
     x = "Year",
     y = "Total Cost of Property Damage",
@@ -205,7 +205,7 @@ lightning_graph <- damages |>
   filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
-  scale_fill_manual(values = state_colors) +
+  #scale_fill_manual(values = state_colors) +
   labs(
     x = "Year",
     y = "Total Cost of Property Damage",
@@ -221,7 +221,7 @@ tornado_graph <- damages |>
   filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
-  scale_fill_manual(values = state_colors) +
+ # scale_fill_manual(values = state_colors) +
   labs(
     x = "Year",
     y = "Total Cost of Property Damage",
@@ -238,7 +238,7 @@ winds_low_graph <- damages |>
   filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
-  scale_fill_manual(values = state_colors) +
+  #scale_fill_manual(values = state_colors) +
   ylim(0, 25000000) +
   labs(
     x = "Year",
@@ -255,7 +255,7 @@ winds_high_graph <- damages |>
   filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
-  scale_fill_manual(values = state_colors) +
+  #scale_fill_manual(values = state_colors) +
   labs(
     x = "Year",
     y = "Total Cost of Property Damage",
