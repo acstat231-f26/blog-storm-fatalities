@@ -16,6 +16,9 @@ library(gapminder)
 library(ggiraph)
 library(ggbreak)
 library(ggforce)
+library(scales)
+library(knitr)
+library(kableExtra)
 ```
 
 Resources I used: https://stackoverflow.com/questions/61987917/how-do-i-replace-k-and-m-with-thousands-and-millions
@@ -372,7 +375,20 @@ damages_state_graph_2 <- damages_state |>
 ggplotly(damages_state_graph_2)
 ```
 
+```{r}
+#table for storm damage
+
+storm_table <- total_damages_21 |>
+  rename(Storm = EVENT_TYPE2,
+         Damage = total_property) |>
+  select(Storm, Damage) |>
+  kable() |>
+  kable_styling(bootstrap_options = c("striped", "hover"), full_width = F)
+
+storm_table
+
 ```
+
 
 
 ```{r}
