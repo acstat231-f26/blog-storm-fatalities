@@ -92,23 +92,22 @@ damages_state <- damages_numeric |>
 debris_flow_low_graph <- damages |>
   filter(EVENT_TYPE2 =="Debris Flow", YEAR >= 2000) |>
   filter_out(total_property == "0") |>
- # filter_out(STATE == "CALIFORNIA") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
   ylim(0, 80000000) +
   labs(
     x = "Year",
     y = "Total Cost of Property Damage",
-    title = "Property Damage Caused by Debris Flow"
+    title = "Property Damage Caused by Debris Flow Subset"
   ) +
-  theme_bw()
+  theme_bw()+
+  theme(plot.title = element_text(hjust = 0.5))
 
 ggplotly(debris_flow_low_graph)
 
 debris_flow_high_graph <- damages |>
   filter(EVENT_TYPE2 =="Debris Flow", YEAR >= 2000) |>
   filter_out(total_property == "0") |>
- # filter_out(STATE == "CALIFORNIA") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
   labs(
@@ -116,7 +115,8 @@ debris_flow_high_graph <- damages |>
     y = "Total Cost of Property Damage",
     title = "Property Damage Caused by Debris Flow"
   ) +
-  theme_bw()
+  theme_bw()+
+  theme(plot.title = element_text(hjust = 0.5))
 
 ggplotly(debris_flow_high_graph)
 
@@ -130,9 +130,10 @@ floods_low_graph <- damages |>
   labs(
     x = "Year",
     y = "Total Cost of Property Damage",
-    title = "Property Damage Caused by Floods"
+    title = "Property Damage Caused by Floods Subset"
   ) +
-  theme_bw()
+  theme_bw()+
+  theme(plot.title = element_text(hjust = 0.5))
 
 ggplotly(floods_low_graph)
 
@@ -147,7 +148,8 @@ floods_high_graph <- damages |>
     y = "Total Cost of Property Damage",
     title = "Property Damage Caused by Floods"
   ) +
-  theme_bw()
+  theme_bw()+
+  theme(plot.title = element_text(hjust = 0.5))
 
 ggplotly(floods_high_graph)
 
@@ -160,9 +162,10 @@ rain_low_graph <- damages |>
   labs(
     x = "Year",
     y = "Total Cost of Property Damage",
-    title = "Property Damage Caused by Rain"
+    title = "Property Damage Caused by Rain Subset"
   ) +
-  theme_bw()
+  theme_bw()+
+  theme(plot.title = element_text(hjust = 0.5))
 
 ggplotly(rain_low_graph)
 
@@ -176,7 +179,8 @@ rain_high_graph <- damages |>
     y = "Total Cost of Property Damage",
     title = "Property Damage Caused by Rain"
   ) +
-  theme_bw()
+  theme_bw()+
+  theme(plot.title = element_text(hjust = 0.5))
 
 ggplotly(rain_high_graph)
 
@@ -190,7 +194,8 @@ lightning_graph <- damages |>
     y = "Total Cost of Property Damage",
     title = "Property Damage Caused by Lightning"
   ) +
-  theme_bw()
+  theme_bw()+
+  theme(plot.title = element_text(hjust = 0.5))
 
 ggplotly(lightning_graph)
 
@@ -204,7 +209,8 @@ tornado_graph <- damages |>
     y = "Total Cost of Property Damage",
     title = "Property Damage Caused by Tornado"
   ) +
-  theme_bw()
+  theme_bw()+
+  theme(plot.title = element_text(hjust = 0.5))
 
 ggplotly(tornado_graph)
 
@@ -218,9 +224,10 @@ winds_low_graph <- damages |>
   labs(
     x = "Year",
     y = "Total Cost of Property Damage",
-    title = "Property Damage Caused by Winds"
+    title = "Property Damage Caused by Winds Subset"
   ) +
-  theme_bw()
+  theme_bw()+
+  theme(plot.title = element_text(hjust = 0.5))
 
 ggplotly(winds_low_graph)
 
@@ -234,7 +241,8 @@ winds_high_graph <- damages |>
     y = "Total Cost of Property Damage",
     title = "Property Damage Caused by Winds"
   ) +
-  theme_bw()
+  theme_bw() +
+  theme(plot.title = element_text(hjust = 0.5))
 
 ggplotly(winds_high_graph)
 
@@ -307,8 +315,11 @@ damages_state_graph_1 <- damages_state |>
   ggplot(aes(x = STATE, y = total_property, fill = EVENT_TYPE2)) +
   geom_col(position = "stack") +
   scale_fill_viridis_d() +
-  theme(axis.text.x = element_text(angle = 45)) +
+  theme_bw() +
+  theme(axis.text.x = element_text(angle = 45), 
+        plot.title = element_text(hjust = 0.5)) +
   labs(
+    title = "More Damaged States",
     x = "State",
     y = "Total Property Damage",
     fill = "Storm Type"
@@ -327,8 +338,11 @@ damages_state_graph_2 <- damages_state |>
   ggplot(aes(x = STATE, y = total_property, fill = EVENT_TYPE2)) +
   geom_col(position = "stack") +
   scale_fill_viridis_d() +
-  theme(axis.text.x = element_text(angle = 45)) +
+  theme_bw() +
+  theme(axis.text.x = element_text(angle = 45),
+        plot.title = element_text(hjust = 0.5)) +
   labs(
+    title = "Less Damaged States",
     x = "State",
     y = "Total Property Damage",
     fill = "Storm Type"
