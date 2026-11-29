@@ -66,13 +66,16 @@ damages <- damages_numeric |>
 
 write_csv(damages, "../data/damages.csv")
 
-#total damages for property and crops per year, so combining all the states
-total_damages_year <- damages_numeric |>
-  group_by(EVENT_TYPE2, YEAR) |>
+#finding out the storms causing the highest damages in the 21st century
+total_damages_21 <- damages_numeric |>
+  filter(YEAR >= 2000) |>
+  group_by(EVENT_TYPE2) |>
   summarize(
-    total_property = sum(result_property),
-    total_crops = sum(result_crops)
-  )
+    total_property = sum(result_property, na.rm = TRUE),
+    total_crops = sum(result_crops, na.rm = TRUE)
+  ) |>
+    arrange(desc(total_property))
+
   
 
 #damages per state
@@ -89,11 +92,16 @@ damages_state <- damages_numeric |>
 #graphing for each storm type
 #added sub graphs for when there are high outliers so the lower values are more distinct
 
+#color pallette
+states <- sort(unique(damages$STATE))
+state_colors <- setNames(scales::hue_pal()(length(states)), states)
+
 debris_flow_low_graph <- damages |>
   filter(EVENT_TYPE2 =="Debris Flow", YEAR >= 2000) |>
   filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
+  scale_fill_manual(values = state_colors) +
   ylim(0, 80000000) +
   labs(
     x = "Year",
@@ -110,6 +118,7 @@ debris_flow_high_graph <- damages |>
   filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
+  scale_fill_manual(values = state_colors) +
   labs(
     x = "Year",
     y = "Total Cost of Property Damage",
@@ -126,6 +135,7 @@ floods_low_graph <- damages |>
   filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point()+
+  scale_fill_manual(values = state_colors) +
   ylim(0, 600000000) +
   labs(
     x = "Year",
@@ -143,6 +153,7 @@ floods_high_graph <- damages |>
   filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
+  scale_fill_manual(values = state_colors) +
   labs(
     x = "Year",
     y = "Total Cost of Property Damage",
@@ -158,6 +169,7 @@ rain_low_graph <- damages |>
   filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
+  scale_fill_manual(values = state_colors) +
   ylim(0, 200000) +
   labs(
     x = "Year",
@@ -174,6 +186,7 @@ rain_high_graph <- damages |>
   filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
+  scale_fill_manual(values = state_colors) +
   labs(
     x = "Year",
     y = "Total Cost of Property Damage",
@@ -189,6 +202,7 @@ lightning_graph <- damages |>
   filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
+  scale_fill_manual(values = state_colors) +
   labs(
     x = "Year",
     y = "Total Cost of Property Damage",
@@ -204,6 +218,7 @@ tornado_graph <- damages |>
   filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
+  scale_fill_manual(values = state_colors) +
   labs(
     x = "Year",
     y = "Total Cost of Property Damage",
@@ -220,6 +235,7 @@ winds_low_graph <- damages |>
   filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
+  scale_fill_manual(values = state_colors) +
   ylim(0, 25000000) +
   labs(
     x = "Year",
@@ -236,6 +252,7 @@ winds_high_graph <- damages |>
   filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
+  scale_fill_manual(values = state_colors) +
   labs(
     x = "Year",
     y = "Total Cost of Property Damage",
@@ -302,7 +319,12 @@ order_state_damage <- damages_state |>
   )|>
   arrange(desc(sum))
 
-  
+#making a pallette
+#https://paulvanderlaken.com/2020/03/20/how-to-standardize-group-colors-in-data-visualizations-in-r/
+storm_type <- sort(unique(damages_state$EVENT_TYPE2))
+storm_color <- setNames(scales::hue_pal()(length(storm_type)), storm_type)
+
+
 damages_state_graph_1 <- damages_state |>
   filter_out(total_property == "0") |>
   filter(STATE %in% c("PUERTO RICO", "TEXAS", "NORTH CAROLINA",
@@ -314,7 +336,7 @@ damages_state_graph_1 <- damages_state |>
                       "MARYLAND")) |>
   ggplot(aes(x = STATE, y = total_property, fill = EVENT_TYPE2)) +
   geom_col(position = "stack") +
-  scale_fill_viridis_d() +
+  scale_fill_manual(values = storm_color) +
   theme_bw() +
   theme(axis.text.x = element_text(angle = 45), 
         plot.title = element_text(hjust = 0.5)) +
@@ -337,7 +359,7 @@ damages_state_graph_2 <- damages_state |>
                       "KENTUCKY", "MASSACHUSETTS")) |>
   ggplot(aes(x = STATE, y = total_property, fill = EVENT_TYPE2)) +
   geom_col(position = "stack") +
-  scale_fill_viridis_d() +
+  scale_fill_manual(values = storm_color) +
   theme_bw() +
   theme(axis.text.x = element_text(angle = 45),
         plot.title = element_text(hjust = 0.5)) +
