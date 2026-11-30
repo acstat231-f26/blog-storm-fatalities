@@ -24,16 +24,23 @@ library(kableExtra)
 Resources I used: https://stackoverflow.com/questions/61987917/how-do-i-replace-k-and-m-with-thousands-and-millions
 
 ```{r}
-storms <- read_csv("../data/FINAL_wrangled_storm.csv")
+storms <- read_csv("../data/storm_fatal_combined.csv")
+
 
 #collapsing some storm events
 storms <- storms |>
    mutate(
      EVENT_TYPE2 = fct_collapse(EVENT_TYPE,
-                                  Floods = c("Flood", "Flash Flood"),
+                                  Floods = c("Flood", "Flash Flood", "Coastal Flood"),
+                                  Cold = c("Cold/Wind Chill", "Extreme Cold/Wind Chill",
+                                           "Freezing Fog"),
+                                  Heat = c("Heat", "Excessive Heat"),
                                   Winds = c("Thunderstorm Wind", "Marine Thunderstorm Wind", 
-                                            "Marine Strong Wind", "Marine High Wind"),
-                                  Lightning = c("Lightning", "Marine Lightning"))) 
+                                            "Marine Strong Wind", "Marine High Wind", 
+                                            "High Wind", "Strong Wind"),
+                                  Winter = c("Winter Weather", "Winter Storm"),
+                                  Lightning = c("Lightning", "Marine Lightning"),
+                                  Hurricane = c("Hurricane", "Hurricane (Typhoon)"))) 
 ```
 
 ```{r}
@@ -56,15 +63,13 @@ damages_numeric <- storms |>
          result_crops= as.numeric(value) * modifier)
 
 
-#dataset with total damages and damages per month for both crops and property per year and per state
-#I don't think I actually need per month...
+#total property and crop damage for each state, territory, or area in the US by year
 damages <- damages_numeric |>
+  filter_out(result_property == "0") |>
   group_by(EVENT_TYPE2, STATE, YEAR) |>
   summarize(
     total_property = sum(result_property, na.rm = TRUE),
     total_crops = sum(result_crops, na.rm = TRUE)
-    #per_month_property = total_property/12,
-    #per_month_crops = total_crops/12
   ) 
 
 write_csv(damages, "../data/damages.csv")
@@ -81,7 +86,7 @@ total_damages_21 <- damages_numeric |>
 
   
 
-#damages per state
+#calculating the total damage costs per state for each storm type
 damages_state <- damages_numeric |>
   group_by(STATE, EVENT_TYPE2) |>
   summarize(
@@ -101,7 +106,6 @@ state_colors <- setNames(scales::hue_pal()(length(states)), states)
 
 debris_flow_low_graph <- damages |>
   filter(EVENT_TYPE2 =="Debris Flow", YEAR >= 2000) |>
-  filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
   #scale_fill_manual(values = state_colors) +
@@ -118,7 +122,6 @@ ggplotly(debris_flow_low_graph)
 
 debris_flow_high_graph <- damages |>
   filter(EVENT_TYPE2 =="Debris Flow", YEAR >= 2000) |>
-  filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
   #scale_fill_manual(values = state_colors) +
@@ -135,7 +138,6 @@ ggplotly(debris_flow_high_graph)
 
 floods_low_graph <- damages |>
   filter(EVENT_TYPE2 =="Floods", YEAR >= 2000) |>
-  filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point()+
   #scale_fill_manual(values = state_colors) +
@@ -153,7 +155,6 @@ ggplotly(floods_low_graph)
 
 floods_high_graph <- damages |>
   filter(EVENT_TYPE2 =="Floods", YEAR >= 2000) |>
-  filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
   #scale_fill_manual(values = state_colors) +
@@ -167,58 +168,11 @@ floods_high_graph <- damages |>
 
 ggplotly(floods_high_graph)
 
-rain_low_graph <- damages |>
-  filter(EVENT_TYPE2 =="Heavy Rain", YEAR >= 2000) |>
-  filter_out(total_property == "0") |>
-  ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
-  geom_point() +
-  #scale_fill_manual(values = state_colors) +
-  ylim(0, 200000) +
-  labs(
-    x = "Year",
-    y = "Total Cost of Property Damage",
-    title = "Property Damage Caused by Rain Subset"
-  ) +
-  theme_bw()+
-  theme(plot.title = element_text(hjust = 0.5))
 
-ggplotly(rain_low_graph)
 
-rain_high_graph <- damages |>
-  filter(EVENT_TYPE2 =="Heavy Rain", YEAR >= 2000) |>
-  filter_out(total_property == "0") |>
-  ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
-  geom_point() +
-  #scale_fill_manual(values = state_colors) +
-  labs(
-    x = "Year",
-    y = "Total Cost of Property Damage",
-    title = "Property Damage Caused by Rain"
-  ) +
-  theme_bw()+
-  theme(plot.title = element_text(hjust = 0.5))
-
-ggplotly(rain_high_graph)
-
-lightning_graph <- damages |>
-  filter(EVENT_TYPE2 =="Lightning", YEAR >= 2000) |>
-  filter_out(total_property == "0") |>
-  ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
-  geom_point() +
-  #scale_fill_manual(values = state_colors) +
-  labs(
-    x = "Year",
-    y = "Total Cost of Property Damage",
-    title = "Property Damage Caused by Lightning"
-  ) +
-  theme_bw()+
-  theme(plot.title = element_text(hjust = 0.5))
-
-ggplotly(lightning_graph)
 
 tornado_graph <- damages |>
   filter(EVENT_TYPE2 =="Tornado", YEAR >= 2000) |>
-  filter_out(total_property == "0") |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
  # scale_fill_manual(values = state_colors) +
@@ -233,87 +187,32 @@ tornado_graph <- damages |>
 ggplotly(tornado_graph)
 
 
-winds_low_graph <- damages |>
-  filter(EVENT_TYPE2 =="Winds", YEAR >= 2000) |>
-  filter_out(total_property == "0") |>
-  ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
-  geom_point() +
-  #scale_fill_manual(values = state_colors) +
-  ylim(0, 25000000) +
-  labs(
-    x = "Year",
-    y = "Total Cost of Property Damage",
-    title = "Property Damage Caused by Winds Subset"
-  ) +
-  theme_bw()+
-  theme(plot.title = element_text(hjust = 0.5))
 
-ggplotly(winds_low_graph)
-
-winds_high_graph <- damages |>
-  filter(EVENT_TYPE2 =="Winds", YEAR >= 2000) |>
-  filter_out(total_property == "0") |>
+hurricane_graph <- damages |>
+  filter(EVENT_TYPE2 =="HURRICANE", YEAR >= 2000) |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
   #scale_fill_manual(values = state_colors) +
   labs(
     x = "Year",
     y = "Total Cost of Property Damage",
-    title = "Property Damage Caused by Winds"
+    title = "Property Damage Caused by Hurricanes"
   ) +
   theme_bw() +
   theme(plot.title = element_text(hjust = 0.5))
 
-ggplotly(winds_high_graph)
-
-
-```
-
-```{r}
-#trying a two chart combined damages visualization
-#just looking at the 21st century
-
-#STILL WORKING ON
-
-debris_flow_graph <- damages |>
-  filter(EVENT_TYPE2 =="Debris Flow", YEAR >= 2000) |>
-  filter_out(total_property == "0") |>
-  ggplot(aes(x = YEAR, y = total_property, 
-             tooltip = total_property, data_id = total_property,
-             color = STATE)) +
-  geom_point_interactive(
-    size = 3, hover_nearest = 3) +
-  labs(
-    x = "Year",
-    y = "Total Property Damage",
-    title = "Property Damage Due to Debris Flow"
-  )
-debris_flow_graph
-
+ggplotly(hurricane_graph)
 
 ```
 
-```{r}
-#damages for storms per year
 
-damage_year_graph <- total_damages_year |>
-  filter(YEAR >= 2000) |>
-  ggplot(aes(x = YEAR, y = total_property, fill = EVENT_TYPE2)) +
-  geom_col(position = "stack") +
-  scale_fill_viridis_d() +
-  labs(
-    x = "Year",
-    y = "Total Property Damage",
-    fill = "Storm Type"
-  )
-ggplotly(damage_year_graph)
-```
 
 
 ```{r}
 #total property damage per state, showing which storms are causing this
 
 #determining states with highest property damage
+#use this information to split up the states and areas into two graphs
 order_state_damage <- damages_state |>
   filter_out(total_property == "0") |>
   group_by(STATE) |>
@@ -334,9 +233,10 @@ damages_state_graph_1 <- damages_state |>
                       "LOUISIANA", "ALABAMA", "TENNESSEE", "FLORIDA", 
                       "GEORGIA", "OKLAHOMA", "ILLINOIS", "ARKANSAS",
                       "MISSISSIPPI", "KANSAS", "MISSOURI", "CALIFORNIA",
-                      "NEW MEXICO", "MINNESOTA", "NEW JERSEY", "UTAH", "OHIO",
-                      "MICHIGAN", "INDIANA", "IOWA", "PENNSYLVANIA", "WISCONSIN",
-                      "MARYLAND")) |>
+                      "NEW MEXICO", "NEW JERSEY", "OHIO",
+                      "IOWA", "PENNSYLVANIA", "WASHINGTON", 
+                      "GUAM", "NEW YORK", "COLORADO", 
+                      "WEST VIRGINIA", "KENTUCKY")) |>
   ggplot(aes(x = STATE, y = total_property, fill = EVENT_TYPE2)) +
   geom_col(position = "stack") +
   scale_fill_manual(values = storm_color) +
@@ -353,13 +253,14 @@ ggplotly(damages_state_graph_1)
 
 damages_state_graph_2 <- damages_state |>
   filter_out(total_property == "0") |>
-  filter(STATE %in% c("NEW YORK", "VERMONT", "NEBRASKA", "SOUTH CAROLINA", 
-                      "WASHINGTON", "COLORADO", "WEST VIRGINIA", "VIRGINIA",
-                      "ARIZONA", "SOUTH DAKOTA", "GULF OF MEXICO", "NORTH DAKOTA",
+  filter(STATE %in% c("VERMONT", "NEBRASKA", "SOUTH CAROLINA", 
+                      "VIRGINIA", "ARIZONA", "SOUTH DAKOTA", 
+                      "GULF OF MEXICO", "NORTH DAKOTA",
                       "OREGON", "ALASKA", "MAINE", "NEVADA", "WYOMING",
                       "NEW HAMPSHIRE", "CONNETICUT", "IDAHO", "MONTANA",
                       "HAWAII", "RHODE ISLAND", "DISTRICT OF COLUMBIA",
-                      "KENTUCKY", "MASSACHUSETTS")) |>
+                      "MASSACHUSETTS", "INDIANA", "MINNESOTA", "MICHIGAN",
+                      "MARYLAND", "UTAH", "WISCONSIN", "DELAWARE")) |>
   ggplot(aes(x = STATE, y = total_property, fill = EVENT_TYPE2)) +
   geom_col(position = "stack") +
   scale_fill_manual(values = storm_color) +
@@ -391,113 +292,3 @@ storm_table
 
 
 
-```{r}
-#wrangling for storm type
-
-storm_type_state <- storms |>
-  group_by(EVENT_TYPE2, STATE, YEAR) |>
-  summarize(
-    N = n()
-  )
-
-storm_type_per_year <- storms |>
-  group_by(EVENT_TYPE2, YEAR) |>
-  summarize(
-    N = n()
-  )
-
-write_csv(storm_type_state, "../data/storm_type_state.csv")
-write_csv(storm_type_per_year, "../data/storm_type_year.csv")
-
-
-```
-
-```{r}
-#tornado info
-
-tornado_state <- storms |>
-  filter(EVENT_TYPE2 == "Tornado") |>
-  group_by(STATE, YEAR) |>
-  summarize(
-    length = mean(TOR_LENGTH), 
-    width = mean(TOR_WIDTH),
-  )
-
-tornado_year <- storms |>
-  filter(EVENT_TYPE2 == "Tornado") |>
-  group_by(YEAR) |>
-  summarize(
-    length = mean(TOR_LENGTH),
-    width = mean(TOR_WIDTH)
-  )
-
-write_csv(tornado_state, "../data/tornado_state.csv")
-write_csv(tornado_year, "../data/tornado_year.csv")
-
-
-```
-
-```{r}
-#adding to state data
-#not sure if we need
-us_states <- maps::map("state"
-                    , plot = FALSE, fill = TRUE) |>
-  st_as_sf() 
-
-states_df <- us_states |>
-  rename(STATE = ID)
-
-storm_fatal_states <- storm_fatal_format |>
-  mutate(STATE = str_to_lower(STATE)) |>
-  left_join(states_df, by = "STATE")
-```
-
-```{r}
-#filter based on geographic area
-northeast <- damages |>
-  filter(STATE %in% c("CONNETICUT", "MAINE", "MASSACHUSETTS", "NEW HAMPSHIRE", "RHODE ISLAND", "VERMONT", "NEW JERSEY", "NEW YORK", "PENNSYLVANIA"))
-
-midwest <- damages |>
-  filter(STATE %in% c("ILLINOIS", "INDIANA", "MINNESOTA", "OHIO", "WISCONSIN", "IDAHO", "KANSAS", "MICHIGAN", "MISSOURI", "NORTH DAKOTA", "SOUTH DAKOTA"))
-
-south <- damages |>
-  filter(STATE %in% c())
-
-```
-
-Trying out graphs below!
-
-```{r}
-storms_after_1995 <- storm_type_per_year |>
-  filter(YEAR >= 1995)
-
-#storm type
-storm_year_graph <- storms_after_1995 |>
-  ggplot(aes(x = YEAR, y = N, color = EVENT_TYPE)) +
-  geom_line() +
-  labs(
-    x = "Year",
-    y = "Count",
-    title = "Storm Type per Year",
-    color = "Storm Type"
-  )
-
-#possibly add labels
-storm_year_graph
-
-```
-
-```{r}
-#damages
-
-property_graph <- northeast |>
-  ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
-  geom_line() +
-  labs(
-    x = "Year", 
-    y = "Total Cost (US Dollars)", 
-    title = "Property Damage Due to Storms"
-  )
-property_graph
-
-```
