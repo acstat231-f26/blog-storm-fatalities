@@ -116,7 +116,7 @@ gprop <- ggplot(propfatal, aes(x = YEAR , y = prop)) +
   labs(
     title = "Proportion of storms causing fatalities",
     x = "Year",
-    y = "%") +
+    y = "% fatal") +
   #changing y axis to show as percentages
   scale_y_continuous(labels = scales::label_percent()) +
   theme_classic()

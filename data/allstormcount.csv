@@ -1,0 +1,1511 @@
+YEAR,EVENT_TYPE,n
+1950,Tornado,223
+1951,Tornado,269
+1952,Tornado,272
+1953,Tornado,492
+1954,Tornado,609
+1955,Hail,360
+1955,Thunderstorm Wind,421
+1955,Tornado,632
+1956,Hail,401
+1956,Thunderstorm Wind,735
+1956,Tornado,567
+1957,Hail,479
+1957,Thunderstorm Wind,775
+1957,Tornado,930
+1958,Hail,706
+1958,Thunderstorm Wind,899
+1958,Tornado,608
+1959,Hail,531
+1959,Thunderstorm Wind,652
+1959,Tornado,630
+1960,Hail,581
+1960,Thunderstorm Wind,719
+1960,Tornado,645
+1961,Hail,722
+1961,Thunderstorm Wind,752
+1961,Tornado,772
+1962,Hail,886
+1962,Thunderstorm Wind,830
+1962,Tornado,673
+1963,Hail,652
+1963,Thunderstorm Wind,823
+1963,Tornado,493
+1964,Hail,679
+1964,Thunderstorm Wind,909
+1964,Tornado,760
+1965,Hail,801
+1965,Thunderstorm Wind,1044
+1965,Tornado,990
+1966,Hail,732
+1966,Thunderstorm Wind,1050
+1966,Tornado,606
+1967,Hail,764
+1967,Thunderstorm Wind,958
+1967,Tornado,966
+1968,Hail,1068
+1968,Thunderstorm Wind,1529
+1968,Tornado,715
+1969,Hail,766
+1969,Thunderstorm Wind,1510
+1969,Tornado,650
+1970,Hail,721
+1970,Thunderstorm Wind,1794
+1970,Tornado,700
+1971,Hail,964
+1971,Thunderstorm Wind,1544
+1971,Tornado,963
+1972,Hail,681
+1972,Thunderstorm Wind,712
+1972,Tornado,778
+1973,Hail,1098
+1973,Thunderstorm Wind,2157
+1973,Tornado,1198
+1974,Hail,1656
+1974,Thunderstorm Wind,2599
+1974,Tornado,1120
+1975,Hail,1374
+1975,Thunderstorm Wind,2639
+1975,Tornado,962
+1976,Hail,1091
+1976,Thunderstorm Wind,1742
+1976,Tornado,935
+1977,Hail,1083
+1977,Thunderstorm Wind,1723
+1977,Tornado,922
+1978,Hail,1024
+1978,Thunderstorm Wind,1758
+1978,Tornado,875
+1979,Hail,1315
+1979,Thunderstorm Wind,2046
+1979,Tornado,918
+1980,Hail,1985
+1980,Thunderstorm Wind,3179
+1980,Tornado,972
+1981,Hail,1494
+1981,Thunderstorm Wind,2193
+1981,Tornado,830
+1982,Hail,2376
+1982,Thunderstorm Wind,3570
+1982,Tornado,1180
+1983,Hail,2334
+1983,Thunderstorm Wind,4993
+1983,Tornado,995
+1984,Hail,2749
+1984,Thunderstorm Wind,3566
+1984,Tornado,1020
+1985,Hail,3379
+1985,Thunderstorm Wind,3827
+1985,Tornado,773
+1986,Hail,3511
+1986,Thunderstorm Wind,4365
+1986,Tornado,849
+1987,Hail,2413
+1987,Thunderstorm Wind,4255
+1987,Tornado,695
+1988,Hail,2537
+1988,Thunderstorm Wind,3947
+1988,Tornado,773
+1989,Hail,3777
+1989,Thunderstorm Wind,5709
+1989,Tornado,921
+1990,Hail,3618
+1990,Thunderstorm Wind,6063
+1990,Tornado,1264
+1991,Hail,4811
+1991,Thunderstorm Wind,6497
+1991,Tornado,1208
+1992,Hail,5687
+1992,Thunderstorm Wind,6443
+1992,Tornado,1404
+1993,Hail,4215
+1993,Thunderstorm Wind,3832
+1993,Tornado,617
+1994,Hail,6734
+1994,Thunderstorm Wind,7946
+1994,Tornado,947
+1995,Hail,8371
+1995,Thunderstorm Wind,10871
+1995,Tornado,1222
+1996,Avalanche,7
+1996,Blizzard,1431
+1996,Coastal Flood,201
+1996,Cold/Wind Chill,2578
+1996,Debris Flow,24
+1996,Dense Fog,272
+1996,Drought,772
+1996,Dust Devil,11
+1996,Dust Storm,6
+1996,Flash Flood,3325
+1996,Flood,2218
+1996,Freezing Fog,20
+1996,Frost/Freeze,72
+1996,Funnel Cloud,290
+1996,Hail,10826
+1996,Heat,348
+1996,Heavy Rain,635
+1996,Heavy Snow,4301
+1996,High Surf,73
+1996,High Wind,3818
+1996,Hurricane (Typhoon),174
+1996,Ice Storm,722
+1996,Lightning,917
+1996,Marine High Wind,1
+1996,Rip Current,31
+1996,Storm Surge/Tide,20
+1996,Strong Wind,120
+1996,Thunderstorm Wind,10084
+1996,Tornado,1240
+1996,Tropical Storm,116
+1996,Waterspout,150
+1996,Wildfire,62
+1996,Winter Storm,3028
+1996,Winter Weather,641
+1997,Astronomical Low Tide,5
+1997,Avalanche,4
+1997,Blizzard,888
+1997,Coastal Flood,94
+1997,Cold/Wind Chill,1579
+1997,Debris Flow,19
+1997,Dense Fog,307
+1997,Drought,392
+1997,Dust Devil,8
+1997,Dust Storm,8
+1997,Flash Flood,3027
+1997,Flood,1946
+1997,Frost/Freeze,159
+1997,Funnel Cloud,372
+1997,Hail,8612
+1997,Heat,739
+1997,Heavy Rain,558
+1997,Heavy Snow,2994
+1997,High Surf,251
+1997,High Wind,2415
+1997,Hurricane (Typhoon),37
+1997,Ice Storm,668
+1997,Lake-Effect Snow,64
+1997,Lightning,841
+1997,Marine High Wind,1
+1997,Rip Current,17
+1997,Sleet,25
+1997,Storm Surge/Tide,26
+1997,Strong Wind,604
+1997,Thunderstorm Wind,9868
+1997,Tornado,1180
+1997,Tropical Storm,12
+1997,Volcanic Ash,2
+1997,Waterspout,218
+1997,Wildfire,37
+1997,Winter Storm,3008
+1997,Winter Weather,1006
+1998,Avalanche,17
+1998,Blizzard,389
+1998,Coastal Flood,123
+1998,Cold/Wind Chill,505
+1998,Debris Flow,3
+1998,Dense Fog,407
+1998,Drought,1774
+1998,Dust Devil,4
+1998,Dust Storm,10
+1998,Flash Flood,3582
+1998,Flood,2318
+1998,Frost/Freeze,12
+1998,Funnel Cloud,442
+1998,Hail,12561
+1998,Heat,1404
+1998,Heavy Rain,981
+1998,Heavy Snow,2197
+1998,High Surf,299
+1998,High Wind,2165
+1998,Hurricane (Typhoon),191
+1998,Ice Storm,1158
+1998,Lake-Effect Snow,36
+1998,Lightning,901
+1998,Rip Current,38
+1998,Seiche,8
+1998,Sleet,50
+1998,Storm Surge/Tide,55
+1998,Strong Wind,920
+1998,Thunderstorm Wind,13603
+1998,Tornado,1529
+1998,Tropical Storm,144
+1998,Waterspout,176
+1998,Wildfire,113
+1998,Winter Storm,2025
+1998,Winter Weather,833
+1999,Avalanche,24
+1999,Blizzard,237
+1999,Coastal Flood,56
+1999,Cold/Wind Chill,599
+1999,Dense Fog,619
+1999,Drought,2662
+1999,Dust Devil,10
+1999,Dust Storm,19
+1999,Flash Flood,2495
+1999,Flood,1601
+1999,Freezing Fog,5
+1999,Frost/Freeze,35
+1999,Funnel Cloud,322
+1999,Hail,10146
+1999,Heat,1864
+1999,Heavy Rain,642
+1999,Heavy Snow,2467
+1999,High Surf,263
+1999,High Wind,3025
+1999,Hurricane (Typhoon),266
+1999,Ice Storm,505
+1999,Lake-Effect Snow,34
+1999,Lightning,862
+1999,Marine High Wind,1
+1999,Rip Current,35
+1999,Seiche,1
+1999,Sleet,41
+1999,Storm Surge/Tide,28
+1999,Strong Wind,883
+1999,Thunderstorm Wind,10347
+1999,Tornado,1520
+1999,Tropical Storm,54
+1999,Volcanic Ash,2
+1999,Waterspout,270
+1999,Wildfire,298
+1999,Winter Storm,3035
+1999,Winter Weather,1110
+2000,Avalanche,29
+2000,Blizzard,520
+2000,Coastal Flood,6
+2000,Cold/Wind Chill,236
+2000,Debris Flow,2
+2000,Dense Fog,476
+2000,Drought,2332
+2000,Dust Devil,3
+2000,Dust Storm,20
+2000,Excessive Heat,378
+2000,Extreme Cold/Wind Chill,1720
+2000,Flash Flood,2757
+2000,Flood,1135
+2000,Freezing Fog,12
+2000,Frost/Freeze,233
+2000,Funnel Cloud,315
+2000,Hail,11296
+2000,Heat,976
+2000,Heavy Rain,737
+2000,Heavy Snow,4086
+2000,High Surf,245
+2000,High Wind,3114
+2000,Hurricane (Typhoon),42
+2000,Ice Storm,845
+2000,Lake-Effect Snow,1
+2000,Lightning,909
+2000,Rip Current,43
+2000,Seiche,1
+2000,Sleet,34
+2000,Storm Surge/Tide,6
+2000,Strong Wind,601
+2000,Thunderstorm Wind,12408
+2000,Tornado,1169
+2000,Tropical Storm,44
+2000,Waterspout,263
+2000,Wildfire,372
+2000,Winter Storm,4070
+2000,Winter Weather,571
+2001,Avalanche,26
+2001,Blizzard,289
+2001,Cold/Wind Chill,127
+2001,Debris Flow,1
+2001,Dense Fog,637
+2001,Drought,1602
+2001,Dust Devil,8
+2001,Dust Storm,69
+2001,Excessive Heat,100
+2001,Extreme Cold/Wind Chill,573
+2001,Flash Flood,2917
+2001,Flood,1872
+2001,Frost/Freeze,194
+2001,Funnel Cloud,303
+2001,Hail,12224
+2001,Heat,1854
+2001,Heavy Rain,624
+2001,Heavy Snow,2828
+2001,High Surf,422
+2001,High Wind,2926
+2001,Hurricane (Typhoon),9
+2001,Ice Storm,419
+2001,Lake-Effect Snow,3
+2001,Lightning,880
+2001,Marine Thunderstorm Wind,96
+2001,Northern Lights,8
+2001,Rip Current,78
+2001,Sleet,93
+2001,Storm Surge/Tide,17
+2001,Strong Wind,495
+2001,Thunderstorm Wind,11971
+2001,Tornado,1351
+2001,Tropical Storm,103
+2001,Volcanic Ash,17
+2001,Waterspout,178
+2001,Wildfire,244
+2001,Winter Storm,2569
+2001,Winter Weather,748
+2002,Avalanche,26
+2002,Blizzard,175
+2002,Coastal Flood,5
+2002,Cold/Wind Chill,154
+2002,Dense Fog,405
+2002,Drought,1978
+2002,Dust Devil,8
+2002,Dust Storm,44
+2002,Excessive Heat,243
+2002,Extreme Cold/Wind Chill,460
+2002,Flash Flood,3234
+2002,Flood,1773
+2002,Freezing Fog,2
+2002,Frost/Freeze,180
+2002,Funnel Cloud,235
+2002,Hail,12540
+2002,Heat,1315
+2002,Heavy Rain,562
+2002,Heavy Snow,3126
+2002,High Surf,202
+2002,High Wind,3229
+2002,Hurricane (Typhoon),68
+2002,Ice Storm,565
+2002,Lightning,875
+2002,Marine Hail,15
+2002,Marine Thunderstorm Wind,1142
+2002,Rip Current,61
+2002,Seiche,1
+2002,Sleet,57
+2002,Storm Surge/Tide,32
+2002,Strong Wind,503
+2002,Thunderstorm Wind,12004
+2002,Tornado,1040
+2002,Tropical Storm,234
+2002,Volcanic Ash,10
+2002,Waterspout,207
+2002,Wildfire,411
+2002,Winter Storm,3376
+2002,Winter Weather,439
+2003,Avalanche,11
+2003,Blizzard,223
+2003,Cold/Wind Chill,390
+2003,Debris Flow,58
+2003,Dense Fog,305
+2003,Drought,974
+2003,Dust Devil,14
+2003,Dust Storm,40
+2003,Extreme Cold/Wind Chill,309
+2003,Flash Flood,3936
+2003,Flood,2259
+2003,Frost/Freeze,356
+2003,Funnel Cloud,349
+2003,Hail,13915
+2003,Heat,315
+2003,Heavy Rain,934
+2003,Heavy Snow,2851
+2003,High Surf,213
+2003,High Wind,2305
+2003,Hurricane (Typhoon),76
+2003,Ice Storm,279
+2003,Lightning,741
+2003,Marine Hail,41
+2003,Marine Thunderstorm Wind,1446
+2003,Rip Current,46
+2003,Sleet,28
+2003,Storm Surge/Tide,207
+2003,Strong Wind,757
+2003,Thunderstorm Wind,11996
+2003,Tornado,1535
+2003,Tropical Storm,280
+2003,Volcanic Ash,24
+2003,Waterspout,239
+2003,Wildfire,312
+2003,Winter Storm,3569
+2003,Winter Weather,1623
+2004,Avalanche,24
+2004,Blizzard,223
+2004,Cold/Wind Chill,1064
+2004,Debris Flow,102
+2004,Dense Fog,338
+2004,Drought,545
+2004,Dust Devil,9
+2004,Dust Storm,31
+2004,Flash Flood,4375
+2004,Flood,2566
+2004,Frost/Freeze,350
+2004,Funnel Cloud,386
+2004,Hail,13164
+2004,Heat,91
+2004,Heavy Rain,715
+2004,Heavy Snow,2203
+2004,High Surf,338
+2004,High Wind,2385
+2004,Hurricane (Typhoon),171
+2004,Ice Storm,448
+2004,Lightning,705
+2004,Marine Hail,54
+2004,Marine Thunderstorm Wind,1337
+2004,Rip Current,44
+2004,Seiche,2
+2004,Sleet,31
+2004,Storm Surge/Tide,158
+2004,Strong Wind,899
+2004,Thunderstorm Wind,11892
+2004,Tornado,1947
+2004,Tropical Storm,614
+2004,Volcanic Ash,10
+2004,Waterspout,238
+2004,Wildfire,166
+2004,Winter Storm,3081
+2004,Winter Weather,1703
+2005,Avalanche,41
+2005,Blizzard,416
+2005,Coastal Flood,10
+2005,Cold/Wind Chill,583
+2005,Debris Flow,118
+2005,Dense Fog,310
+2005,Drought,1538
+2005,Dust Devil,9
+2005,Dust Storm,23
+2005,Flash Flood,2981
+2005,Flood,2595
+2005,Freezing Fog,95
+2005,Frost/Freeze,351
+2005,Funnel Cloud,433
+2005,Hail,13808
+2005,Heat,612
+2005,Heavy Rain,854
+2005,Heavy Snow,2654
+2005,High Surf,517
+2005,High Wind,2255
+2005,Hurricane (Typhoon),555
+2005,Ice Storm,605
+2005,Lake-Effect Snow,36
+2005,Lightning,864
+2005,Marine Hail,41
+2005,Marine High Wind,5
+2005,Marine Thunderstorm Wind,1165
+2005,Rip Current,39
+2005,Seiche,3
+2005,Sleet,11
+2005,Storm Surge/Tide,257
+2005,Strong Wind,704
+2005,Thunderstorm Wind,12274
+2005,Tornado,1343
+2005,Tropical Storm,637
+2005,Volcanic Ash,4
+2005,Waterspout,192
+2005,Wildfire,221
+2005,Winter Storm,2760
+2005,Winter Weather,2057
+2006,Avalanche,46
+2006,Blizzard,248
+2006,Coastal Flood,219
+2006,Cold/Wind Chill,345
+2006,Debris Flow,69
+2006,Dense Fog,681
+2006,Dense Smoke,1
+2006,Drought,2835
+2006,Dust Devil,7
+2006,Dust Storm,61
+2006,Extreme Cold/Wind Chill,5
+2006,Flash Flood,2641
+2006,Flood,1227
+2006,Freezing Fog,3
+2006,Frost/Freeze,413
+2006,Funnel Cloud,366
+2006,Hail,16656
+2006,Heat,1608
+2006,Heavy Rain,810
+2006,Heavy Snow,1605
+2006,High Surf,441
+2006,High Wind,3026
+2006,Ice Storm,223
+2006,Lake-Effect Snow,116
+2006,Lakeshore Flood,1
+2006,Lightning,840
+2006,Marine Hail,92
+2006,Marine High Wind,9
+2006,Marine Strong Wind,3
+2006,Marine Thunderstorm Wind,1131
+2006,Rip Current,30
+2006,Seiche,3
+2006,Sleet,8
+2006,Storm Surge/Tide,33
+2006,Strong Wind,1179
+2006,Thunderstorm Wind,13888
+2006,Tornado,1263
+2006,Tropical Storm,148
+2006,Tsunami,5
+2006,Volcanic Ash,1
+2006,Waterspout,230
+2006,Wildfire,419
+2006,Winter Storm,1903
+2006,Winter Weather,1562
+2007,Astronomical Low Tide,61
+2007,Avalanche,25
+2007,Blizzard,494
+2007,Coastal Flood,246
+2007,Cold/Wind Chill,454
+2007,Debris Flow,67
+2007,Dense Fog,780
+2007,Dense Smoke,3
+2007,Drought,3616
+2007,Dust Devil,6
+2007,Dust Storm,56
+2007,Excessive Heat,488
+2007,Extreme Cold/Wind Chill,506
+2007,Flash Flood,3688
+2007,Flood,1805
+2007,Freezing Fog,11
+2007,Frost/Freeze,1851
+2007,Funnel Cloud,340
+2007,Hail,12712
+2007,Heat,464
+2007,Heavy Rain,874
+2007,Heavy Snow,2533
+2007,High Surf,400
+2007,High Wind,2168
+2007,Hurricane (Typhoon),49
+2007,Ice Storm,1071
+2007,Lake-Effect Snow,238
+2007,Lakeshore Flood,6
+2007,Lightning,722
+2007,Marine Hail,60
+2007,Marine High Wind,1
+2007,Marine Strong Wind,8
+2007,Marine Thunderstorm Wind,960
+2007,Rip Current,61
+2007,Sleet,36
+2007,Storm Surge/Tide,11
+2007,Strong Wind,825
+2007,Thunderstorm Wind,13017
+2007,Tornado,1242
+2007,Tropical Depression,46
+2007,Tropical Storm,32
+2007,Volcanic Ashfall,1
+2007,Waterspout,288
+2007,Wildfire,274
+2007,Winter Storm,3032
+2007,Winter Weather,3383
+2008,Astronomical Low Tide,44
+2008,Avalanche,43
+2008,Blizzard,729
+2008,Coastal Flood,61
+2008,Cold/Wind Chill,523
+2008,Debris Flow,38
+2008,Dense Fog,559
+2008,Dense Smoke,2
+2008,Drought,1909
+2008,Dust Devil,13
+2008,Dust Storm,15
+2008,Excessive Heat,147
+2008,Extreme Cold/Wind Chill,983
+2008,Flash Flood,3832
+2008,Flood,2496
+2008,Freezing Fog,3
+2008,Frost/Freeze,780
+2008,Funnel Cloud,383
+2008,Hail,17768
+2008,Heat,185
+2008,Heavy Rain,858
+2008,Heavy Snow,2768
+2008,High Surf,375
+2008,High Wind,3565
+2008,Hurricane (Typhoon),72
+2008,Ice Storm,601
+2008,Lake-Effect Snow,237
+2008,Lightning,795
+2008,Marine Hail,55
+2008,Marine High Wind,13
+2008,Marine Strong Wind,7
+2008,Marine Thunderstorm Wind,1268
+2008,Rip Current,68
+2008,Seiche,6
+2008,Sleet,68
+2008,Storm Surge/Tide,124
+2008,Strong Wind,1514
+2008,Thunderstorm Wind,17161
+2008,Tornado,1954
+2008,Tropical Depression,131
+2008,Tropical Storm,589
+2008,Volcanic Ashfall,3
+2008,Waterspout,221
+2008,Wildfire,333
+2008,Winter Storm,4033
+2008,Winter Weather,3858
+2009,Astronomical Low Tide,41
+2009,Avalanche,12
+2009,Blizzard,1247
+2009,Coastal Flood,201
+2009,Cold/Wind Chill,436
+2009,Debris Flow,52
+2009,Dense Fog,370
+2009,Dense Smoke,2
+2009,Drought,1242
+2009,Dust Devil,12
+2009,Dust Storm,60
+2009,Excessive Heat,146
+2009,Extreme Cold/Wind Chill,567
+2009,Flash Flood,4091
+2009,Flood,1978
+2009,Freezing Fog,41
+2009,Frost/Freeze,649
+2009,Funnel Cloud,449
+2009,Hail,13313
+2009,Heat,241
+2009,Heavy Rain,1087
+2009,Heavy Snow,2306
+2009,High Surf,534
+2009,High Wind,2968
+2009,Hurricane (Typhoon),1
+2009,Ice Storm,442
+2009,Lake-Effect Snow,148
+2009,Lightning,721
+2009,Marine Hail,28
+2009,Marine High Wind,32
+2009,Marine Strong Wind,2
+2009,Marine Thunderstorm Wind,984
+2009,Rip Current,58
+2009,Seiche,3
+2009,Sleet,6
+2009,Storm Surge/Tide,14
+2009,Strong Wind,1328
+2009,Thunderstorm Wind,13379
+2009,Tornado,1273
+2009,Tropical Depression,39
+2009,Tropical Storm,130
+2009,Tsunami,1
+2009,Waterspout,224
+2009,Wildfire,245
+2009,Winter Storm,3341
+2009,Winter Weather,2954
+2010,Astronomical Low Tide,40
+2010,Avalanche,50
+2010,Blizzard,953
+2010,Coastal Flood,102
+2010,Cold/Wind Chill,344
+2010,Debris Flow,65
+2010,Dense Fog,496
+2010,Dense Smoke,1
+2010,Drought,1518
+2010,Dust Devil,11
+2010,Dust Storm,50
+2010,Excessive Heat,1240
+2010,Extreme Cold/Wind Chill,257
+2010,Flash Flood,4024
+2010,Flood,2640
+2010,Freezing Fog,60
+2010,Frost/Freeze,824
+2010,Funnel Cloud,524
+2010,Hail,10918
+2010,Heat,1403
+2010,Heavy Rain,1099
+2010,Heavy Snow,3531
+2010,High Surf,436
+2010,High Wind,2753
+2010,Hurricane (Typhoon),2
+2010,Ice Storm,276
+2010,Lake-Effect Snow,209
+2010,Lakeshore Flood,7
+2010,Lightning,864
+2010,Marine Hail,28
+2010,Marine High Wind,37
+2010,Marine Strong Wind,17
+2010,Marine Thunderstorm Wind,1268
+2010,Rip Current,77
+2010,Seiche,2
+2010,Sleet,15
+2010,Storm Surge/Tide,25
+2010,Strong Wind,983
+2010,Thunderstorm Wind,15812
+2010,Tornado,1451
+2010,Tropical Storm,41
+2010,Tsunami,8
+2010,Waterspout,148
+2010,Wildfire,231
+2010,Winter Storm,3763
+2010,Winter Weather,4206
+2011,Astronomical Low Tide,28
+2011,Avalanche,26
+2011,Blizzard,814
+2011,Coastal Flood,106
+2011,Cold/Wind Chill,195
+2011,Debris Flow,102
+2011,Dense Fog,407
+2011,Dense Smoke,1
+2011,Drought,5160
+2011,Dust Devil,10
+2011,Dust Storm,54
+2011,Excessive Heat,1698
+2011,Extreme Cold/Wind Chill,608
+2011,Flash Flood,3423
+2011,Flood,3729
+2011,Freezing Fog,7
+2011,Frost/Freeze,482
+2011,Funnel Cloud,526
+2011,Hail,17331
+2011,Heat,997
+2011,Heavy Rain,1087
+2011,Heavy Snow,2541
+2011,High Surf,466
+2011,High Wind,3191
+2011,Hurricane (Typhoon),16
+2011,Ice Storm,420
+2011,Lake-Effect Snow,102
+2011,Lakeshore Flood,28
+2011,Lightning,765
+2011,Marine Hail,51
+2011,Marine High Wind,73
+2011,Marine Strong Wind,13
+2011,Marine Thunderstorm Wind,1674
+2011,Rip Current,47
+2011,Seiche,6
+2011,Sleet,1
+2011,Storm Surge/Tide,82
+2011,Strong Wind,1112
+2011,Thunderstorm Wind,21282
+2011,Tornado,2074
+2011,Tropical Storm,466
+2011,Tsunami,13
+2011,Waterspout,169
+2011,Wildfire,856
+2011,Winter Storm,3182
+2011,Winter Weather,3670
+2012,Astronomical Low Tide,51
+2012,Avalanche,31
+2012,Blizzard,509
+2012,Coastal Flood,269
+2012,Cold/Wind Chill,56
+2012,Debris Flow,64
+2012,Dense Fog,977
+2012,Dense Smoke,5
+2012,Drought,7903
+2012,Dust Devil,17
+2012,Dust Storm,77
+2012,Excessive Heat,1156
+2012,Extreme Cold/Wind Chill,254
+2012,Flash Flood,2304
+2012,Flood,993
+2012,Freezing Fog,16
+2012,Frost/Freeze,1027
+2012,Funnel Cloud,326
+2012,Hail,13385
+2012,Heat,1633
+2012,Heavy Rain,1043
+2012,Heavy Snow,1478
+2012,High Surf,377
+2012,High Wind,3765
+2012,Hurricane (Typhoon),33
+2012,Ice Storm,30
+2012,Lake-Effect Snow,114
+2012,Lightning,591
+2012,Marine Dense Fog,1
+2012,Marine Hail,57
+2012,Marine High Wind,43
+2012,Marine Hurricane/Typhoon,13
+2012,Marine Strong Wind,24
+2012,Marine Thunderstorm Wind,1733
+2012,Marine Tropical Storm,11
+2012,Rip Current,70
+2012,Seiche,9
+2012,Sleet,1
+2012,Sneakerwave,1
+2012,Storm Surge/Tide,62
+2012,Strong Wind,1071
+2012,Thunderstorm Wind,16235
+2012,Tornado,1058
+2012,Tropical Depression,97
+2012,Tropical Storm,190
+2012,Waterspout,251
+2012,Wildfire,481
+2012,Winter Storm,1809
+2012,Winter Weather,2802
+2013,Astronomical Low Tide,28
+2013,Avalanche,29
+2013,Blizzard,691
+2013,Coastal Flood,104
+2013,Cold/Wind Chill,459
+2013,Debris Flow,71
+2013,Dense Fog,624
+2013,Dense Smoke,3
+2013,Drought,5539
+2013,Dust Devil,12
+2013,Dust Storm,70
+2013,Excessive Heat,208
+2013,Extreme Cold/Wind Chill,625
+2013,Flash Flood,4484
+2013,Flood,2176
+2013,Freezing Fog,28
+2013,Frost/Freeze,664
+2013,Funnel Cloud,312
+2013,Hail,9625
+2013,Heat,478
+2013,Heavy Rain,1351
+2013,Heavy Snow,2225
+2013,High Surf,377
+2013,High Wind,2307
+2013,Hurricane (Typhoon),2
+2013,Ice Storm,452
+2013,Lake-Effect Snow,225
+2013,Lightning,471
+2013,Marine Dense Fog,1
+2013,Marine Hail,22
+2013,Marine High Wind,33
+2013,Marine Strong Wind,7
+2013,Marine Thunderstorm Wind,1388
+2013,Rip Current,63
+2013,Sleet,18
+2013,Sneakerwave,2
+2013,Storm Surge/Tide,4
+2013,Strong Wind,773
+2013,Thunderstorm Wind,14355
+2013,Tornado,1053
+2013,Tropical Storm,96
+2013,Tsunami,5
+2013,Waterspout,201
+2013,Wildfire,210
+2013,Winter Storm,3446
+2013,Winter Weather,4669
+2014,Astronomical Low Tide,62
+2014,Avalanche,42
+2014,Blizzard,684
+2014,Coastal Flood,106
+2014,Cold/Wind Chill,1146
+2014,Debris Flow,62
+2014,Dense Fog,794
+2014,Dense Smoke,1
+2014,Drought,3009
+2014,Dust Devil,11
+2014,Dust Storm,114
+2014,Excessive Heat,83
+2014,Extreme Cold/Wind Chill,1821
+2014,Flash Flood,3234
+2014,Flood,1904
+2014,Freezing Fog,65
+2014,Frost/Freeze,473
+2014,Funnel Cloud,334
+2014,Hail,9964
+2014,Heat,181
+2014,Heavy Rain,1625
+2014,Heavy Snow,2637
+2014,High Surf,409
+2014,High Wind,3253
+2014,Hurricane (Typhoon),6
+2014,Ice Storm,282
+2014,Lake-Effect Snow,147
+2014,Lakeshore Flood,6
+2014,Lightning,498
+2014,Marine Hail,27
+2014,Marine High Wind,11
+2014,Marine Lightning,1
+2014,Marine Strong Wind,6
+2014,Marine Thunderstorm Wind,1584
+2014,Marine Tropical Storm,5
+2014,Rip Current,60
+2014,Seiche,6
+2014,Sleet,57
+2014,Sneakerwave,5
+2014,Storm Surge/Tide,2
+2014,Strong Wind,830
+2014,Thunderstorm Wind,13831
+2014,Tornado,1064
+2014,Tropical Storm,31
+2014,Waterspout,166
+2014,Wildfire,269
+2014,Winter Storm,3952
+2014,Winter Weather,4615
+2015,Astronomical Low Tide,80
+2015,Avalanche,27
+2015,Blizzard,349
+2015,Coastal Flood,270
+2015,Cold/Wind Chill,925
+2015,Debris Flow,54
+2015,Dense Fog,819
+2015,Dense Smoke,2
+2015,Drought,1397
+2015,Dust Devil,10
+2015,Dust Storm,41
+2015,Excessive Heat,325
+2015,Extreme Cold/Wind Chill,853
+2015,Flash Flood,5063
+2015,Flood,2587
+2015,Freezing Fog,10
+2015,Frost/Freeze,345
+2015,Funnel Cloud,362
+2015,Hail,9398
+2015,Heat,397
+2015,Heavy Rain,1518
+2015,Heavy Snow,2557
+2015,High Surf,561
+2015,High Wind,2192
+2015,Hurricane (Typhoon),7
+2015,Ice Storm,327
+2015,Lake-Effect Snow,63
+2015,Lightning,403
+2015,Marine Dense Fog,2
+2015,Marine Hail,19
+2015,Marine High Wind,24
+2015,Marine Strong Wind,9
+2015,Marine Thunderstorm Wind,1880
+2015,Rip Current,68
+2015,Seiche,6
+2015,Sleet,95
+2015,Sneakerwave,1
+2015,Storm Surge/Tide,4
+2015,Strong Wind,712
+2015,Thunderstorm Wind,14400
+2015,Tornado,1320
+2015,Tropical Depression,4
+2015,Tropical Storm,49
+2015,Tsunami,1
+2015,Waterspout,240
+2015,Wildfire,284
+2015,Winter Storm,3605
+2015,Winter Weather,4242
+2016,Astronomical Low Tide,46
+2016,Avalanche,30
+2016,Blizzard,544
+2016,Coastal Flood,223
+2016,Cold/Wind Chill,181
+2016,Debris Flow,52
+2016,Dense Fog,829
+2016,Drought,2271
+2016,Dust Devil,13
+2016,Dust Storm,68
+2016,Excessive Heat,555
+2016,Extreme Cold/Wind Chill,570
+2016,Flash Flood,3586
+2016,Flood,1703
+2016,Freezing Fog,4
+2016,Frost/Freeze,832
+2016,Funnel Cloud,289
+2016,Hail,9407
+2016,Heat,811
+2016,Heavy Rain,1795
+2016,Heavy Snow,1518
+2016,High Surf,568
+2016,High Wind,3120
+2016,Hurricane (Typhoon),33
+2016,Ice Storm,101
+2016,Lake-Effect Snow,251
+2016,Lakeshore Flood,1
+2016,Lightning,409
+2016,Marine Dense Fog,4
+2016,Marine Hail,23
+2016,Marine High Wind,51
+2016,Marine Hurricane/Typhoon,10
+2016,Marine Strong Wind,9
+2016,Marine Thunderstorm Wind,2173
+2016,Marine Tropical Depression,1
+2016,Marine Tropical Storm,13
+2016,Rip Current,69
+2016,Seiche,2
+2016,Sleet,3
+2016,Sneakerwave,1
+2016,Storm Surge/Tide,34
+2016,Strong Wind,902
+2016,Thunderstorm Wind,15659
+2016,Tornado,1081
+2016,Tropical Depression,12
+2016,Tropical Storm,319
+2016,Waterspout,199
+2016,Wildfire,347
+2016,Winter Storm,2367
+2016,Winter Weather,2916
+2017,Astronomical Low Tide,13
+2017,Avalanche,27
+2017,Blizzard,356
+2017,Coastal Flood,175
+2017,Cold/Wind Chill,285
+2017,Debris Flow,191
+2017,Dense Fog,505
+2017,Dense Smoke,16
+2017,Drought,1220
+2017,Dust Devil,6
+2017,Dust Storm,39
+2017,Excessive Heat,260
+2017,Extreme Cold/Wind Chill,456
+2017,Flash Flood,3662
+2017,Flood,2472
+2017,Freezing Fog,5
+2017,Frost/Freeze,409
+2017,Funnel Cloud,255
+2017,Hail,10398
+2017,Heat,500
+2017,Heavy Rain,1469
+2017,Heavy Snow,1705
+2017,High Surf,436
+2017,High Wind,3536
+2017,Hurricane (Typhoon),45
+2017,Ice Storm,339
+2017,Lake-Effect Snow,169
+2017,Lakeshore Flood,10
+2017,Lightning,365
+2017,Marine Hail,40
+2017,Marine High Wind,59
+2017,Marine Hurricane/Typhoon,15
+2017,Marine Strong Wind,10
+2017,Marine Thunderstorm Wind,2088
+2017,Marine Tropical Depression,1
+2017,Marine Tropical Storm,62
+2017,Rip Current,80
+2017,Sleet,39
+2017,Sneakerwave,3
+2017,Storm Surge/Tide,74
+2017,Strong Wind,1096
+2017,Thunderstorm Wind,16472
+2017,Tornado,1663
+2017,Tropical Depression,17
+2017,Tropical Storm,357
+2017,Waterspout,232
+2017,Wildfire,358
+2017,Winter Storm,2245
+2017,Winter Weather,2806
+2018,Astronomical Low Tide,33
+2018,Avalanche,16
+2018,Blizzard,761
+2018,Coastal Flood,321
+2018,Cold/Wind Chill,582
+2018,Debris Flow,136
+2018,Dense Fog,754
+2018,Dense Smoke,45
+2018,Drought,2417
+2018,Dust Devil,8
+2018,Dust Storm,114
+2018,Excessive Heat,668
+2018,Extreme Cold/Wind Chill,590
+2018,Flash Flood,4378
+2018,Flood,4824
+2018,Freezing Fog,18
+2018,Frost/Freeze,710
+2018,Funnel Cloud,349
+2018,Hail,7863
+2018,Heat,1374
+2018,Heavy Rain,1924
+2018,Heavy Snow,2294
+2018,High Surf,540
+2018,High Wind,2977
+2018,Hurricane (Typhoon),67
+2018,Ice Storm,172
+2018,Lake-Effect Snow,56
+2018,Lakeshore Flood,10
+2018,Lightning,396
+2018,Marine Hail,24
+2018,Marine High Wind,26
+2018,Marine Hurricane/Typhoon,6
+2018,Marine Strong Wind,9
+2018,Marine Thunderstorm Wind,2090
+2018,Marine Tropical Depression,5
+2018,Marine Tropical Storm,42
+2018,Rip Current,84
+2018,Seiche,2
+2018,Sleet,8
+2018,Sneakerwave,2
+2018,Storm Surge/Tide,26
+2018,Strong Wind,1025
+2018,Thunderstorm Wind,14620
+2018,Tornado,1256
+2018,Tropical Depression,37
+2018,Tropical Storm,317
+2018,Volcanic Ashfall,65
+2018,Waterspout,203
+2018,Wildfire,417
+2018,Winter Storm,3468
+2018,Winter Weather,4570
+2019,Astronomical Low Tide,15
+2019,Avalanche,44
+2019,Blizzard,852
+2019,Coastal Flood,240
+2019,Cold/Wind Chill,470
+2019,Debris Flow,185
+2019,Dense Fog,652
+2019,Dense Smoke,2
+2019,Drought,1007
+2019,Dust Devil,8
+2019,Dust Storm,40
+2019,Excessive Heat,1114
+2019,Extreme Cold/Wind Chill,1065
+2019,Flash Flood,4084
+2019,Flood,4949
+2019,Freezing Fog,6
+2019,Frost/Freeze,654
+2019,Funnel Cloud,348
+2019,Hail,8992
+2019,Heat,1364
+2019,Heavy Rain,1441
+2019,Heavy Snow,2881
+2019,High Surf,468
+2019,High Wind,3787
+2019,Hurricane (Typhoon),10
+2019,Ice Storm,200
+2019,Lake-Effect Snow,78
+2019,Lakeshore Flood,125
+2019,Lightning,341
+2019,Marine Hail,32
+2019,Marine High Wind,77
+2019,Marine Hurricane/Typhoon,6
+2019,Marine Strong Wind,17
+2019,Marine Thunderstorm Wind,2502
+2019,Marine Tropical Depression,4
+2019,Marine Tropical Storm,37
+2019,Rip Current,76
+2019,Seiche,4
+2019,Sleet,1
+2019,Sneakerwave,3
+2019,Storm Surge/Tide,25
+2019,Strong Wind,1590
+2019,Thunderstorm Wind,18620
+2019,Tornado,1737
+2019,Tropical Depression,26
+2019,Tropical Storm,143
+2019,Waterspout,183
+2019,Wildfire,197
+2019,Winter Storm,3354
+2019,Winter Weather,3808
+2020,Astronomical Low Tide,19
+2020,Avalanche,25
+2020,Blizzard,515
+2020,Coastal Flood,190
+2020,Cold/Wind Chill,147
+2020,Debris Flow,92
+2020,Dense Fog,1002
+2020,Dense Smoke,14
+2020,Drought,2244
+2020,Dust Devil,5
+2020,Dust Storm,85
+2020,Excessive Heat,961
+2020,Extreme Cold/Wind Chill,215
+2020,Flash Flood,3569
+2020,Flood,2704
+2020,Freezing Fog,13
+2020,Frost/Freeze,878
+2020,Funnel Cloud,264
+2020,Hail,7677
+2020,Heat,1106
+2020,Heavy Rain,1450
+2020,Heavy Snow,1792
+2020,High Surf,415
+2020,High Wind,3682
+2020,Hurricane (Typhoon),63
+2020,Ice Storm,156
+2020,Lake-Effect Snow,67
+2020,Lakeshore Flood,139
+2020,Lightning,247
+2020,Marine Dense Fog,2
+2020,Marine Hail,18
+2020,Marine High Wind,82
+2020,Marine Hurricane/Typhoon,27
+2020,Marine Strong Wind,7
+2020,Marine Thunderstorm Wind,2887
+2020,Marine Tropical Depression,4
+2020,Marine Tropical Storm,153
+2020,Rip Current,88
+2020,Seiche,4
+2020,Sleet,7
+2020,Sneakerwave,1
+2020,Storm Surge/Tide,133
+2020,Strong Wind,1193
+2020,Thunderstorm Wind,19315
+2020,Tornado,1253
+2020,Tropical Depression,38
+2020,Tropical Storm,714
+2020,Waterspout,194
+2020,Wildfire,413
+2020,Winter Storm,2102
+2020,Winter Weather,2910
+2021,Astronomical Low Tide,21
+2021,Avalanche,32
+2021,Blizzard,253
+2021,Coastal Flood,214
+2021,Cold/Wind Chill,728
+2021,Debris Flow,212
+2021,Dense Fog,617
+2021,Drought,4083
+2021,Dust Storm,111
+2021,Excessive Heat,870
+2021,Extreme Cold/Wind Chill,978
+2021,Flash Flood,4797
+2021,Flood,2031
+2021,Freezing Fog,11
+2021,Frost/Freeze,581
+2021,Funnel Cloud,183
+2021,Hail,6272
+2021,Heat,1333
+2021,Heavy Rain,1362
+2021,Heavy Snow,2236
+2021,High Surf,355
+2021,High Wind,4599
+2021,Hurricane (Typhoon),39
+2021,Ice Storm,378
+2021,Lake-Effect Snow,49
+2021,Lakeshore Flood,17
+2021,Lightning,242
+2021,Marine Dense Fog,3
+2021,Marine Hail,25
+2021,Marine High Wind,77
+2021,Marine Hurricane/Typhoon,12
+2021,Marine Strong Wind,3
+2021,Marine Thunderstorm Wind,2684
+2021,Marine Tropical Depression,6
+2021,Marine Tropical Storm,101
+2021,Rip Current,120
+2021,Sleet,55
+2021,Sneakerwave,2
+2021,Storm Surge/Tide,59
+2021,Strong Wind,863
+2021,Thunderstorm Wind,15533
+2021,Tornado,1545
+2021,Tropical Depression,31
+2021,Tropical Storm,276
+2021,Waterspout,179
+2021,Wildfire,352
+2021,Winter Storm,2945
+2021,Winter Weather,3914
+2022,Astronomical Low Tide,43
+2022,Avalanche,29
+2022,Blizzard,854
+2022,Coastal Flood,205
+2022,Cold/Wind Chill,992
+2022,Debris Flow,179
+2022,Dense Fog,571
+2022,Dense Smoke,3
+2022,Drought,6873
+2022,Dust Devil,10
+2022,Dust Storm,238
+2022,Excessive Heat,1416
+2022,Extreme Cold/Wind Chill,1855
+2022,Flash Flood,3097
+2022,Flood,1961
+2022,Freezing Fog,3
+2022,Frost/Freeze,423
+2022,Funnel Cloud,204
+2022,Hail,7180
+2022,Heat,1947
+2022,Heavy Rain,1047
+2022,Heavy Snow,2318
+2022,High Surf,341
+2022,High Wind,5179
+2022,Hurricane (Typhoon),23
+2022,Ice Storm,261
+2022,Lake-Effect Snow,88
+2022,Lakeshore Flood,4
+2022,Lightning,261
+2022,Marine Dense Fog,4
+2022,Marine Hail,29
+2022,Marine High Wind,105
+2022,Marine Hurricane/Typhoon,4
+2022,Marine Strong Wind,5
+2022,Marine Thunderstorm Wind,2579
+2022,Marine Tropical Depression,3
+2022,Marine Tropical Storm,45
+2022,Rip Current,82
+2022,Seiche,2
+2022,Sleet,42
+2022,Sneakerwave,1
+2022,Storm Surge/Tide,32
+2022,Strong Wind,1066
+2022,Thunderstorm Wind,17595
+2022,Tornado,1384
+2022,Tropical Depression,22
+2022,Tropical Storm,230
+2022,Tsunami,9
+2022,Volcanic Ashfall,1
+2022,Waterspout,215
+2022,Wildfire,421
+2022,Winter Storm,3644
+2022,Winter Weather,4762
+2023,Astronomical Low Tide,13
+2023,Avalanche,54
+2023,Blizzard,433
+2023,Coastal Flood,210
+2023,Cold/Wind Chill,121
+2023,Debris Flow,165
+2023,Dense Fog,444
+2023,Dense Smoke,46
+2023,Drought,5815
+2023,Dust Devil,2
+2023,Dust Storm,84
+2023,Excessive Heat,5024
+2023,Extreme Cold/Wind Chill,408
+2023,Flash Flood,3625
+2023,Flood,2846
+2023,Freezing Fog,33
+2023,Frost/Freeze,533
+2023,Funnel Cloud,212
+2023,Hail,11761
+2023,Heat,3323
+2023,Heavy Rain,875
+2023,Heavy Snow,2540
+2023,High Surf,147
+2023,High Wind,3491
+2023,Hurricane (Typhoon),16
+2023,Ice Storm,283
+2023,Lake-Effect Snow,28
+2023,Lakeshore Flood,3
+2023,Lightning,264
+2023,Marine Hail,28
+2023,Marine High Wind,52
+2023,Marine Hurricane/Typhoon,5
+2023,Marine Lightning,1
+2023,Marine Strong Wind,1
+2023,Marine Thunderstorm Wind,2643
+2023,Marine Tropical Depression,6
+2023,Marine Tropical Storm,42
+2023,Rip Current,110
+2023,Sleet,8
+2023,Sneakerwave,10
+2023,Storm Surge/Tide,30
+2023,Strong Wind,1101
+2023,Thunderstorm Wind,21237
+2023,Tornado,1522
+2023,Tropical Depression,13
+2023,Tropical Storm,226
+2023,Volcanic Ashfall,7
+2023,Waterspout,216
+2023,Wildfire,297
+2023,Winter Storm,2348
+2023,Winter Weather,2891
+2024,Astronomical Low Tide,17
+2024,Avalanche,26
+2024,Blizzard,332
+2024,Coastal Flood,382
+2024,Cold/Wind Chill,741
+2024,Debris Flow,171
+2024,Dense Fog,839
+2024,Drought,3473
+2024,Dust Devil,7
+2024,Dust Storm,88
+2024,Excessive Heat,2660
+2024,Extreme Cold/Wind Chill,705
+2024,Flash Flood,4661
+2024,Flood,2472
+2024,Freezing Fog,5
+2024,Frost/Freeze,393
+2024,Funnel Cloud,279
+2024,Hail,8941
+2024,Heat,3171
+2024,Heavy Rain,918
+2024,Heavy Snow,2210
+2024,High Surf,109
+2024,High Wind,3994
+2024,Hurricane (Typhoon),76
+2024,Ice Storm,113
+2024,Lake-Effect Snow,124
+2024,Lakeshore Flood,1
+2024,Lightning,191
+2024,Marine Dense Fog,2
+2024,Marine Hail,22
+2024,Marine High Wind,64
+2024,Marine Hurricane/Typhoon,11
+2024,Marine Strong Wind,3
+2024,Marine Thunderstorm Wind,2192
+2024,Marine Tropical Depression,1
+2024,Marine Tropical Storm,74
+2024,Rip Current,73
+2024,Seiche,3
+2024,Sleet,6
+2024,Sneakerwave,15
+2024,Storm Surge/Tide,71
+2024,Strong Wind,1311
+2024,Thunderstorm Wind,19940
+2024,Tornado,2137
+2024,Tropical Depression,36
+2024,Tropical Storm,544
+2024,Waterspout,192
+2024,Wildfire,336
+2024,Winter Storm,2112
+2024,Winter Weather,3557
+2025,Astronomical Low Tide,51
+2025,Avalanche,34
+2025,Blizzard,568
+2025,Coastal Flood,268
+2025,Cold/Wind Chill,1065
+2025,Debris Flow,163
+2025,Dense Fog,632
+2025,Drought,3283
+2025,Dust Devil,3
+2025,Dust Storm,320
+2025,Excessive Heat,1439
+2025,Extreme Cold/Wind Chill,1731
+2025,Flash Flood,5393
+2025,Flood,2261
+2025,Freezing Fog,11
+2025,Frost/Freeze,276
+2025,Funnel Cloud,185
+2025,Hail,9205
+2025,Heat,2864
+2025,Heavy Rain,632
+2025,Heavy Snow,1804
+2025,High Surf,55
+2025,High Wind,4603
+2025,Ice Storm,153
+2025,Lake-Effect Snow,163
+2025,Lakeshore Flood,1
+2025,Lightning,288
+2025,Marine Dense Fog,3
+2025,Marine Hail,25
+2025,Marine High Wind,83
+2025,Marine Strong Wind,6
+2025,Marine Thunderstorm Wind,2126
+2025,Marine Tropical Storm,18
+2025,Rip Current,72
+2025,Seiche,2
+2025,Sleet,13
+2025,Sneakerwave,15
+2025,Storm Surge/Tide,4
+2025,Strong Wind,1116
+2025,Thunderstorm Wind,21807
+2025,Tornado,1591
+2025,Tropical Depression,3
+2025,Tropical Storm,10
+2025,Tsunami,10
+2025,Waterspout,149
+2025,Wildfire,350
+2025,Winter Storm,3070
+2025,Winter Weather,4436
+2026,Astronomical Low Tide,82
+2026,Avalanche,14
+2026,Blizzard,365
+2026,Coastal Flood,40
+2026,Cold/Wind Chill,1123
+2026,Debris Flow,28
+2026,Dense Fog,453
+2026,Drought,4376
+2026,Dust Devil,4
+2026,Dust Storm,62
+2026,Excessive Heat,177
+2026,Extreme Cold/Wind Chill,1175
+2026,Flash Flood,1709
+2026,Flood,764
+2026,Freezing Fog,15
+2026,Frost/Freeze,261
+2026,Funnel Cloud,57
+2026,Hail,5455
+2026,Heat,505
+2026,Heavy Rain,96
+2026,Heavy Snow,1015
+2026,High Surf,17
+2026,High Wind,2610
+2026,Hurricane,1
+2026,Ice Storm,179
+2026,Lake-Effect Snow,36
+2026,Lightning,51
+2026,Marine Hail,12
+2026,Marine High Wind,56
+2026,Marine Lightning,1
+2026,Marine Strong Wind,1
+2026,Marine Thunderstorm Wind,1220
+2026,Marine Tropical Storm,6
+2026,Rip Current,31
+2026,Sleet,15
+2026,Sneakerwave,11
+2026,Storm Surge/Tide,2
+2026,Strong Wind,473
+2026,Thunderstorm Wind,11388
+2026,Tornado,990
+2026,Tropical Storm,5
+2026,Volcanic Ashfall,1
+2026,Waterspout,48
+2026,Wildfire,267
+2026,Winter Storm,1957
+2026,Winter Weather,1908
