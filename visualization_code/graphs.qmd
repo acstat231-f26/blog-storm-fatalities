@@ -26,14 +26,14 @@ Resources I used: https://stackoverflow.com/questions/61987917/how-do-i-replace-
 ```{r}
 storms <- read_csv("../data/storm_fatal_combined.csv")
 
-storms_1 <- storms |>
+storms_2 <- storms_collapse |>
   group_by(EVENT_TYPE2) |>
   summarize(
     sum = n()
   )
 
 #collapsing some storm events
-storms <- storms |>
+storms_collapse <- storms |>
    mutate(
      EVENT_TYPE2 = fct_collapse(EVENT_TYPE,
                                   Floods = c("Flood", "Flash Flood", "Coastal Flood"),
@@ -51,7 +51,7 @@ storms <- storms |>
 ```{r}
 #wrangling for damage visualizations
 
-damages_numeric <- storms |>
+damages_numeric <- storms_collapse |>
  separate(DAMAGE_PROPERTY,into = c("value","modifier"),
            sep = "(?<=[\\d])(?=[^\\d.])") |>
   mutate(modifier = case_when(
