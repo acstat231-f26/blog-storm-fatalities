@@ -26,6 +26,11 @@ Resources I used: https://stackoverflow.com/questions/61987917/how-do-i-replace-
 ```{r}
 storms <- read_csv("../data/storm_fatal_combined.csv")
 
+storms_1 <- storms |>
+  group_by(EVENT_TYPE2) |>
+  summarize(
+    sum = n()
+  )
 
 #collapsing some storm events
 storms <- storms |>
@@ -168,10 +173,24 @@ floods_high_graph <- damages |>
 
 ggplotly(floods_high_graph)
 
+tornado_low_graph <- damages |>
+  filter(EVENT_TYPE2 =="Tornado", YEAR >= 2000) |>
+  ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
+  geom_point() +
+  ylim(0, 3150000000) +
+ # scale_fill_manual(values = state_colors) +
+  labs(
+    x = "Year",
+    y = "Total Cost of Property Damage",
+    title = "Property Damage Caused by Tornado Subset"
+  ) +
+  theme_bw()+
+  theme(plot.title = element_text(hjust = 0.5))
+
+ggplotly(tornado_low_graph)
 
 
-
-tornado_graph <- damages |>
+tornado_high_graph <- damages |>
   filter(EVENT_TYPE2 =="Tornado", YEAR >= 2000) |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
@@ -184,12 +203,12 @@ tornado_graph <- damages |>
   theme_bw()+
   theme(plot.title = element_text(hjust = 0.5))
 
-ggplotly(tornado_graph)
+ggplotly(tornado_high_graph)
 
 
 
 hurricane_graph <- damages |>
-  filter(EVENT_TYPE2 =="HURRICANE", YEAR >= 2000) |>
+  filter(EVENT_TYPE2 =="Hurricane", YEAR >= 2000) |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
   #scale_fill_manual(values = state_colors) +
@@ -283,6 +302,7 @@ storm_table <- total_damages_21 |>
   rename(Storm = EVENT_TYPE2,
          Damage = total_property) |>
   select(Storm, Damage) |>
+  slice(1:10) |>
   kable() |>
   kable_styling(bootstrap_options = c("striped", "hover"), full_width = F)
 
