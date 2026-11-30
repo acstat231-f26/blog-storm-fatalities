@@ -21,124 +21,16 @@ library(knitr)
 library(kableExtra)
 ```
 
-Resources I used: https://stackoverflow.com/questions/61987917/how-do-i-replace-k-and-m-with-thousands-and-millions
-
-```{r}
-storms <- read_csv("../data/storm_fatal_combined.csv")
-
-storms_2 <- storms_collapse |>
-  group_by(EVENT_TYPE2) |>
-  summarize(
-    sum = n()
-  )
-
-#collapsing some storm events
-storms_collapse <- storms |>
-   mutate(
-     EVENT_TYPE2 = fct_collapse(EVENT_TYPE,
-                                  Floods = c("Flood", "Flash Flood", "Coastal Flood"),
-                                  Cold = c("Cold/Wind Chill", "Extreme Cold/Wind Chill",
-                                           "Freezing Fog"),
-                                  Heat = c("Heat", "Excessive Heat"),
-                                  Winds = c("Thunderstorm Wind", "Marine Thunderstorm Wind", 
-                                            "Marine Strong Wind", "Marine High Wind", 
-                                            "High Wind", "Strong Wind"),
-                                  Winter = c("Winter Weather", "Winter Storm"),
-                                  Lightning = c("Lightning", "Marine Lightning"),
-                                  Hurricane = c("Hurricane", "Hurricane (Typhoon)"))) 
-```
-
-```{r}
-#wrangling for damage visualizations
-
-damages_numeric <- storms_collapse |>
- separate(DAMAGE_PROPERTY,into = c("value","modifier"),
-           sep = "(?<=[\\d])(?=[^\\d.])") |>
-  mutate(modifier = case_when(
-                              modifier == "M" ~ 1000000,
-                              modifier == "K" ~ 1000,
-                              TRUE ~ 1),
-         result_property= as.numeric(value) * modifier) |>
-  separate(DAMAGE_CROPS,into = c("value","modifier"),
-           sep = "(?<=[\\d])(?=[^\\d.])") |>
-  mutate(modifier = case_when(
-                              modifier == "M" ~ 1000000,
-                              modifier == "K" ~ 1000,
-                              TRUE ~ 1),
-         result_crops= as.numeric(value) * modifier)
-
-
-#total property and crop damage for each state, territory, or area in the US by year
-damages <- damages_numeric |>
-  filter_out(result_property == "0") |>
-  group_by(EVENT_TYPE2, STATE, YEAR) |>
-  summarize(
-    total_property = sum(result_property, na.rm = TRUE),
-    total_crops = sum(result_crops, na.rm = TRUE)
-  ) 
-
-write_csv(damages, "../data/damages.csv")
-
-#finding out the storms causing the highest damages in the 21st century
-total_damages_21 <- damages_numeric |>
-  filter(YEAR >= 2000) |>
-  group_by(EVENT_TYPE2) |>
-  summarize(
-    total_property = sum(result_property, na.rm = TRUE),
-    total_crops = sum(result_crops, na.rm = TRUE)
-  ) |>
-    arrange(desc(total_property))
-
-  
-
-#calculating the total damage costs per state for each storm type
-damages_state <- damages_numeric |>
-  group_by(STATE, EVENT_TYPE2) |>
-  summarize(
-    total_property = sum(result_property, na.rm = TRUE),
-    total_crops = sum(result_crops, na.rm = TRUE)
-  )
-```
-
 ```{r}
 #damages visualizations
 #graphing for each storm type
 #added sub graphs for when there are high outliers so the lower values are more distinct
 
+damages <- read_csv("../data/damages.csv")
+
 #color pallette
 states <- sort(unique(damages$STATE))
 state_colors <- setNames(scales::hue_pal()(length(states)), states)
-
-debris_flow_low_graph <- damages |>
-  filter(EVENT_TYPE2 =="Debris Flow", YEAR >= 2000) |>
-  ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
-  geom_point() +
-  #scale_fill_manual(values = state_colors) +
-  ylim(0, 80000000) +
-  labs(
-    x = "Year",
-    y = "Total Cost of Property Damage",
-    title = "Property Damage Caused by Debris Flow Subset"
-  ) +
-  theme_bw()+
-  theme(plot.title = element_text(hjust = 0.5))
-
-ggplotly(debris_flow_low_graph)
-
-debris_flow_high_graph <- damages |>
-  filter(EVENT_TYPE2 =="Debris Flow", YEAR >= 2000) |>
-  ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
-  geom_point() +
-  #scale_fill_manual(values = state_colors) +
-  labs(
-    x = "Year",
-    y = "Total Cost of Property Damage",
-    title = "Property Damage Caused by Debris Flow"
-  ) +
-  theme_bw()+
-  theme(plot.title = element_text(hjust = 0.5))
-
-ggplotly(debris_flow_high_graph)
 
 
 floods_low_graph <- damages |>
@@ -230,6 +122,8 @@ ggplotly(hurricane_graph)
 ```{r}
 #total property damage per state, showing which storms are causing this
 
+damages_state <- read_csv("../data/damages_state.csv")
+
 #determining states with highest property damage
 #use this information to split up the states and areas into two graphs
 order_state_damage <- damages_state |>
@@ -297,6 +191,8 @@ ggplotly(damages_state_graph_2)
 
 ```{r}
 #table for storm damage
+
+total_damages_21 <- read_csv("../data/total_damages_21.csv")
 
 storm_table <- total_damages_21 |>
   rename(Storm = EVENT_TYPE2,
