@@ -17,80 +17,34 @@ options(scipen = 1, knitr.kable.NA = '')
 
 # load packages
 library(tidyverse)
-library(kableExtra)
-library(lubridate)
 library(dplyr)
-library(hms)
 library(readr)
-library(sf)
 library(viridis)
-library(gganimate)
-library(gifski)
 library(patchwork)
 ```
 
 
 ```{r}
 
-fatalstormdata <- read.csv("../data/FINAL_wrangled_storm.csv")
+stormbar <- read.csv("../data/stormbar.csv")
 
-fatalstormcount <- read.csv("../data/stormcount.csv")
+yearlystormtotal <- read.csv("../data/yearlystormtotal.csv")
 
-stormdetails <- read.csv("../data/storm_details.csv")
-
-```
-
-
-```{r}
-
-#put this into wrangling file and then i can delete the storm_details thing
-allstormcount0 <- stormdetails |>
-  select(YEAR, EVENT_TYPE) |>
-  unite(storm, YEAR, EVENT_TYPE, sep = ",") |>
-  count(storm) |>
-  separate(storm, into = c("YEAR", "EVENT_TYPE"), sep = ",") 
-allstormcount <- allstormcount0 |>
-  mutate(YEAR = as.integer(allstormcount0$YEAR))
+propfatal <- read.csv("../data/propfatal.csv")
 
 ```
-
 
 
 ```{r, fig.width = 12, fig.height = 10}
 
-#limiting event type categories
-stormbar <- fatalstormcount |>
-  mutate(lesstypes = fct_collapse(EVENT_TYPE,
-                                  Floods = c("Flood", "Flash Flood"),
-                                  Winds = c("Thunderstorm Wind", 
-                                            "Marine Thunderstorm Wind", 
-                                            "Marine Strong Wind", 
-                                            "Marine High Wind"),
-                                  Lightning = c("Lightning", "Marine Lightning"),
-                                  Other = c("Waterspout", "Dust Devil", "Debris Flow", "Funnel Cloud")))
-  
 
-#counting up the total number of storms/fatal storms per
-#year for both datasets 
-yearlystormtotal <- allstormcount |>
-  group_by(YEAR) |>
-  summarise(n = sum(n))
-
-yearlyfataltotal <- fatalstormcount |>
-  group_by(YEAR) |>
-  summarise(n = sum(n))
-
-#proportion of total storms that caused fatalities
-propfatal <- yearlystormtotal |>
-  inner_join(yearlyfataltotal, by = join_by(YEAR == YEAR)) |>
-  #n.y is number of fatal storms in a year
-  #n.x is number of total storms in a year
-  mutate(prop = n.y/n.x)
-
+#reordering how the storm type will show up on the main bar chart
+stormbar$lesstypes = factor(stormbar$lesstypes, 
+                            c("Floods", "Hail", "Heavy Rain", "Lightning", "Tornado", "Winds", "Other"))
 
 gfatal <- ggplot(stormbar, aes(x = YEAR, y = n, fill = lesstypes)) +
   geom_bar(stat = "identity", position = "stack") +
-  scale_fill_viridis(discrete = TRUE, begin = 0.1, end = 0.9, option = "A") +
+  scale_fill_viridis(discrete = TRUE, begin = 0.15, end = 0.9, option = "A") +
   labs(
     title = "Amount of storms causing fatalities",
     x = "",
@@ -122,6 +76,7 @@ gprop <- ggplot(propfatal, aes(x = YEAR , y = prop)) +
   theme_classic()
 
 gtotal <- ggplot(yearlystormtotal, aes(x = YEAR, y = n)) +
+  #stat = "identity" to use n as height
   geom_bar(stat = "identity", fill = "black") +
   labs(
     title = "Total number of storms",
@@ -132,6 +87,7 @@ gtotal <- ggplot(yearlystormtotal, aes(x = YEAR, y = n)) +
   
 #using patchwork package to lay out all 3 plots as one 
 gtotal / gfatal / gprop +
+  #changing size of each plot
   plot_layout(heights = c(2, 4, 2)) +
   plot_annotation(
     title = "Storms in the United States",

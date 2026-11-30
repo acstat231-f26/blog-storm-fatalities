@@ -1,0 +1,283 @@
+YEAR,EVENT_TYPE,n,lesstypes
+1950,Tornado,11,Tornado
+1951,Tornado,11,Tornado
+1952,Tornado,10,Tornado
+1953,Tornado,21,Tornado
+1954,Tornado,14,Tornado
+1955,Tornado,13,Tornado
+1956,Tornado,8,Tornado
+1957,Tornado,21,Tornado
+1958,Tornado,13,Tornado
+1959,Tornado,10,Tornado
+1960,Tornado,8,Tornado
+1961,Tornado,14,Tornado
+1962,Tornado,7,Tornado
+1963,Tornado,9,Tornado
+1964,Tornado,7,Tornado
+1965,Tornado,17,Tornado
+1966,Tornado,6,Tornado
+1967,Tornado,14,Tornado
+1968,Tornado,12,Tornado
+1969,Tornado,5,Tornado
+1970,Tornado,15,Tornado
+1971,Tornado,15,Tornado
+1972,Tornado,9,Tornado
+1973,Tornado,22,Tornado
+1974,Tornado,45,Tornado
+1975,Tornado,15,Tornado
+1976,Tornado,20,Tornado
+1977,Tornado,11,Tornado
+1978,Tornado,9,Tornado
+1979,Tornado,11,Tornado
+1980,Tornado,16,Tornado
+1981,Tornado,10,Tornado
+1982,Tornado,23,Tornado
+1983,Thunderstorm Wind,3,Winds
+1983,Tornado,21,Tornado
+1984,Thunderstorm Wind,21,Winds
+1984,Tornado,21,Tornado
+1985,Thunderstorm Wind,10,Winds
+1985,Tornado,6,Tornado
+1986,Thunderstorm Wind,17,Winds
+1986,Tornado,8,Tornado
+1987,Thunderstorm Wind,19,Winds
+1987,Tornado,8,Tornado
+1988,Thunderstorm Wind,15,Winds
+1988,Tornado,12,Tornado
+1989,Thunderstorm Wind,22,Winds
+1989,Tornado,5,Tornado
+1990,Thunderstorm Wind,21,Winds
+1990,Tornado,14,Tornado
+1991,Thunderstorm Wind,21,Winds
+1991,Tornado,11,Tornado
+1992,Hail,1,Hail
+1992,Thunderstorm Wind,8,Winds
+1992,Tornado,11,Tornado
+1993,Tornado,1,Tornado
+1994,Tornado,6,Tornado
+1995,Tornado,5,Tornado
+1996,Hail,1,Hail
+1996,Thunderstorm Wind,18,Winds
+1996,Tornado,14,Tornado
+1997,Thunderstorm Wind,29,Winds
+1997,Tornado,23,Tornado
+1998,Hail,1,Hail
+1998,Thunderstorm Wind,32,Winds
+1998,Tornado,35,Tornado
+1999,Thunderstorm Wind,26,Winds
+1999,Tornado,34,Tornado
+2000,Hail,2,Hail
+2000,Thunderstorm Wind,23,Winds
+2000,Tornado,14,Tornado
+2001,Hail,1,Hail
+2001,Thunderstorm Wind,17,Winds
+2001,Tornado,19,Tornado
+2002,Thunderstorm Wind,14,Winds
+2002,Tornado,28,Tornado
+2003,Flash Flood,1,Floods
+2003,Hail,2,Hail
+2003,Heavy Rain,1,Heavy Rain
+2003,Lightning,1,Lightning
+2003,Thunderstorm Wind,12,Winds
+2003,Tornado,20,Tornado
+2004,Thunderstorm Wind,15,Winds
+2004,Tornado,19,Tornado
+2005,Flash Flood,19,Floods
+2005,Flood,9,Floods
+2005,Funnel Cloud,1,Other
+2005,Hail,3,Hail
+2005,Heavy Rain,1,Heavy Rain
+2005,Marine Thunderstorm Wind,1,Winds
+2005,Thunderstorm Wind,13,Winds
+2005,Tornado,10,Tornado
+2006,Flash Flood,10,Floods
+2006,Flood,8,Floods
+2006,Hail,2,Hail
+2006,Lightning,2,Lightning
+2006,Marine Strong Wind,1,Winds
+2006,Marine Thunderstorm Wind,1,Winds
+2006,Thunderstorm Wind,12,Winds
+2006,Tornado,25,Tornado
+2007,Flash Flood,47,Floods
+2007,Flood,19,Floods
+2007,Heavy Rain,7,Heavy Rain
+2007,Lightning,48,Lightning
+2007,Marine Strong Wind,3,Winds
+2007,Marine Thunderstorm Wind,2,Winds
+2007,Thunderstorm Wind,14,Winds
+2007,Tornado,26,Tornado
+2008,Dust Devil,1,Other
+2008,Flash Flood,51,Floods
+2008,Flood,24,Floods
+2008,Hail,2,Hail
+2008,Heavy Rain,7,Heavy Rain
+2008,Lightning,27,Lightning
+2008,Marine High Wind,1,Winds
+2008,Marine Strong Wind,4,Winds
+2008,Marine Thunderstorm Wind,2,Winds
+2008,Thunderstorm Wind,27,Winds
+2008,Tornado,51,Tornado
+2009,Flash Flood,28,Floods
+2009,Flood,24,Floods
+2009,Heavy Rain,12,Heavy Rain
+2009,Lightning,37,Lightning
+2009,Marine High Wind,1,Winds
+2009,Marine Strong Wind,2,Winds
+2009,Marine Thunderstorm Wind,1,Winds
+2009,Thunderstorm Wind,24,Winds
+2009,Tornado,13,Tornado
+2010,Flash Flood,53,Floods
+2010,Flood,22,Floods
+2010,Heavy Rain,8,Heavy Rain
+2010,Lightning,32,Lightning
+2010,Marine Strong Wind,2,Winds
+2010,Thunderstorm Wind,20,Winds
+2010,Tornado,25,Tornado
+2011,Flash Flood,42,Floods
+2011,Flood,47,Floods
+2011,Hail,2,Hail
+2011,Heavy Rain,6,Heavy Rain
+2011,Lightning,29,Lightning
+2011,Marine Strong Wind,2,Winds
+2011,Marine Thunderstorm Wind,2,Winds
+2011,Thunderstorm Wind,52,Winds
+2011,Tornado,87,Tornado
+2012,Debris Flow,1,Other
+2012,Flash Flood,18,Floods
+2012,Flood,12,Floods
+2012,Heavy Rain,9,Heavy Rain
+2012,Lightning,32,Lightning
+2012,Marine Strong Wind,3,Winds
+2012,Marine Thunderstorm Wind,1,Winds
+2012,Thunderstorm Wind,47,Winds
+2012,Tornado,28,Tornado
+2013,Debris Flow,1,Other
+2013,Flash Flood,39,Floods
+2013,Flood,20,Floods
+2013,Heavy Rain,15,Heavy Rain
+2013,Lightning,23,Lightning
+2013,Marine High Wind,1,Winds
+2013,Marine Strong Wind,4,Winds
+2013,Thunderstorm Wind,20,Winds
+2013,Tornado,14,Tornado
+2014,Debris Flow,2,Other
+2014,Dust Devil,1,Other
+2014,Flash Flood,29,Floods
+2014,Flood,7,Floods
+2014,Hail,1,Hail
+2014,Heavy Rain,9,Heavy Rain
+2014,Lightning,25,Lightning
+2014,Marine High Wind,1,Winds
+2014,Marine Strong Wind,3,Winds
+2014,Marine Thunderstorm Wind,1,Winds
+2014,Thunderstorm Wind,29,Winds
+2014,Tornado,18,Tornado
+2015,Debris Flow,2,Other
+2015,Flash Flood,90,Floods
+2015,Flood,42,Floods
+2015,Heavy Rain,13,Heavy Rain
+2015,Lightning,27,Lightning
+2015,Marine High Wind,1,Winds
+2015,Marine Strong Wind,3,Winds
+2015,Marine Thunderstorm Wind,3,Winds
+2015,Thunderstorm Wind,33,Winds
+2015,Tornado,15,Tornado
+2016,Flash Flood,52,Floods
+2016,Flood,28,Floods
+2016,Heavy Rain,6,Heavy Rain
+2016,Lightning,41,Lightning
+2016,Marine Strong Wind,7,Winds
+2016,Marine Thunderstorm Wind,1,Winds
+2016,Thunderstorm Wind,22,Winds
+2016,Tornado,11,Tornado
+2017,Flash Flood,39,Floods
+2017,Flood,18,Floods
+2017,Hail,2,Hail
+2017,Heavy Rain,5,Heavy Rain
+2017,Lightning,21,Lightning
+2017,Marine Strong Wind,1,Winds
+2017,Marine Thunderstorm Wind,1,Winds
+2017,Thunderstorm Wind,31,Winds
+2017,Tornado,18,Tornado
+2017,Waterspout,1,Other
+2018,Debris Flow,3,Other
+2018,Flash Flood,43,Floods
+2018,Flood,26,Floods
+2018,Heavy Rain,8,Heavy Rain
+2018,Lightning,22,Lightning
+2018,Marine Strong Wind,4,Winds
+2018,Marine Thunderstorm Wind,1,Winds
+2018,Thunderstorm Wind,26,Winds
+2018,Tornado,11,Tornado
+2019,Debris Flow,2,Other
+2019,Flash Flood,33,Floods
+2019,Flood,44,Floods
+2019,Hail,1,Hail
+2019,Heavy Rain,6,Heavy Rain
+2019,Lightning,19,Lightning
+2019,Marine Strong Wind,1,Winds
+2019,Marine Thunderstorm Wind,2,Winds
+2019,Thunderstorm Wind,36,Winds
+2019,Tornado,16,Tornado
+2020,Debris Flow,1,Other
+2020,Flash Flood,27,Floods
+2020,Flood,16,Floods
+2020,Hail,1,Hail
+2020,Heavy Rain,2,Heavy Rain
+2020,Lightning,19,Lightning
+2020,Marine Thunderstorm Wind,1,Winds
+2020,Thunderstorm Wind,37,Winds
+2020,Tornado,27,Tornado
+2021,Debris Flow,2,Other
+2021,Flash Flood,78,Floods
+2021,Flood,12,Floods
+2021,Hail,1,Hail
+2021,Heavy Rain,5,Heavy Rain
+2021,Lightning,16,Lightning
+2021,Marine Strong Wind,1,Winds
+2021,Marine Thunderstorm Wind,3,Winds
+2021,Thunderstorm Wind,27,Winds
+2021,Tornado,24,Tornado
+2022,Debris Flow,2,Other
+2022,Flash Flood,31,Floods
+2022,Flood,14,Floods
+2022,Hail,2,Hail
+2022,Heavy Rain,3,Heavy Rain
+2022,Lightning,17,Lightning
+2022,Marine Strong Wind,2,Winds
+2022,Thunderstorm Wind,34,Winds
+2022,Tornado,15,Tornado
+2023,Debris Flow,1,Other
+2023,Flash Flood,27,Floods
+2023,Flood,31,Floods
+2023,Hail,1,Hail
+2023,Heavy Rain,3,Heavy Rain
+2023,Lightning,15,Lightning
+2023,Marine Lightning,1,Lightning
+2023,Marine Thunderstorm Wind,1,Winds
+2023,Thunderstorm Wind,28,Winds
+2023,Tornado,33,Tornado
+2024,Debris Flow,3,Other
+2024,Dust Devil,1,Other
+2024,Flash Flood,48,Floods
+2024,Flood,28,Floods
+2024,Heavy Rain,2,Heavy Rain
+2024,Lightning,16,Lightning
+2024,Marine Strong Wind,2,Winds
+2024,Thunderstorm Wind,44,Winds
+2024,Tornado,30,Tornado
+2025,Debris Flow,1,Other
+2025,Flash Flood,62,Floods
+2025,Flood,16,Floods
+2025,Heavy Rain,3,Heavy Rain
+2025,Lightning,21,Lightning
+2025,Marine Strong Wind,2,Winds
+2025,Thunderstorm Wind,31,Winds
+2025,Tornado,25,Tornado
+2026,Flash Flood,7,Floods
+2026,Flood,11,Floods
+2026,Heavy Rain,4,Heavy Rain
+2026,Lightning,2,Lightning
+2026,Marine Strong Wind,1,Winds
+2026,Thunderstorm Wind,12,Winds
+2026,Tornado,8,Tornado
