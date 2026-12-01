@@ -42,7 +42,7 @@ library(knitr)
 
 # Introduction 
 
-With its geographic variety, the United States experiences various storms throughout a single year. These range from hurricanes and flooding to tornadoes and blizzards. Therefore, a public storm database exists that contains information on each storm, starting in 1950 and is still updated in the present. Various csv files exist for each year, containing information on the storm type, fatalities, locations, and other details such as property damage. Homeowners, farmers, and residents in the United States would find this data valuable for determining the best states to move to, along with how to consider protecting their property and families. Below, we provide visualizations that allow for easy access to this information by displaying storm fatalities, where these storms occur over time, and the property damage caused by them.
+With its geographic variety, the United States experiences various storms throughout a single year. These range from hurricanes and flooding to tornadoes and blizzards. Therefore, a public storm database [@noaastormdata] exists that contains information on each storm, starting in 1950 and is still updated in the present. Various csv files exist for each year, containing information on the storm type, fatalities, locations, and other details such as property damage. Homeowners, farmers, and residents in the United States would find this data valuable for determining the best states to move to, along with how to consider protecting their property and families. Below, we provide visualizations that allow for easy access to this information by displaying storm fatalities, where these storms occur over time, and the property damage caused by them.
 
 # Our Data
 
@@ -50,6 +50,44 @@ Thanks to the NCEI (National Centers for Environmental Information), part of the
 
 ## Scraping & Wrangling
 
+We didn't want to individually download all 154 files we needed for this project. Instead, we created a .R file to write some code which could do it all for us. The file names were all formatted as follows: "StormEvents_ **file type** -ftp_v1.0_d **year** _c **date updated** .csv.gz", giving us several consistent patterns to work off of. After feeding it the url for the page, we used inspect element to trace where the links were located, and collected all of their names as a data frame. 
+
+```markdown
+#collecting all links from the page
+file_hrefs <- storm_url |>
+  read_html() |> 
+  html_elements("tbody > tr > td > a") |>
+  html_attr("href")
+
+#formatting files names as a tibble for wrangling
+files_df <- tibble(url = file_hrefs) 
+```
+
+Once we had this set up, we could simply filter this data frame twice (once for file names including the word "details", and once for "fatalities"), and turn each resulting data frame into a character string so that we could easily run it through a `for()` loop which would download every file we wanted on the page and unzip it for us. 
+
+```markdown
+#setting destination file names
+#data is from 1950 to 2026
+year <- 1950:2026
+filenames_details <- paste0("raw_data/details", year, ".csv.gz")
+filenames_fatal <- paste0("raw_data/fatalities", year, ".csv.gz")
+
+
+#download and unzip all csv files
+n=length(year)
+
+download.file(url = details, destfile = filenames_details)
+for(i in 1:n) {
+  R.utils::gunzip(filenames_details[i])
+}
+
+download.file(url = fatalities, destfile = filenames_fatal)
+for(i in 1:n) {
+  R.utils::gunzip(filenames_fatal[i])
+}
+```
+
+Now that we had nearly 2 gigabytes of storm information stored in our repository, we were free to start condensing and narrowing down the data into forms that were workable and suited our visualizations. We started by creating one big data frame for every "details" set and one for every "fatalities" set, which we then joined together using the  `EVENT_ID` variable which conveniently identifies every unique event across datasets. After this, we were finally able to trim down columns (our joined data frame had 60 variables!) and manipulate our data to create charts, maps, and tables, which you will see throughout this blog. 
 
 
 # US Storm Fatality Overview
