@@ -178,10 +178,45 @@ allfatalstorms <- storm_fatal_format |>
          #add a binary variable for 48 state map later
          country_zone = str_to_title(CZ_NAME), contiguous_us = between(BEGIN_LON, -125, -66) & between(BEGIN_LAT, 24, 50),
          EVENT_TYPE2 = fct_collapse(EVENT_TYPE,
-                                  Floods = c("Flood", "Flash Flood"),
-                                  Winds = c("Thunderstorm Wind", "Marine Thunderstorm Wind", "Marine Strong Wind", "Marine High Wind"),
+                                  Floods = c("Flood", "Flash Flood", "Coastal Flood", "Lakeshore Flood"),
+                                  Winds = c("Thunderstorm Wind", 
+                                            "Marine Thunderstorm Wind", 
+                                            "Marine Strong Wind", 
+                                            "Marine High Wind",
+                                            "High Wind", 
+                                            "Strong Wind"),
                                   Lightning = c("Lightning", "Marine Lightning"),
-                                  Hurricane =c("Hurricane", "Hurricane (Typhoon)")))  
+                                  Heat = c("Excessive Heat", "Heat", "Wildfire"),
+                                  Cold = c("Cold/Wind Chill", "Extreme Cold/Wind Chill",
+                                            "Frost/Freeze", "Freezing Fog","Winter Weather"),
+                                  Snowstorms = c("Blizzard", "Hail", "Heavy Snow",
+                                                 "Ice Storm", "Lake-Effect Snow",
+                                                 "Sleet", "Marine Hail", 
+                                                 "Winter Storm"),
+                                  Other = c("Astronomical Low Tide",
+                                            "Debris Flow",
+                                            "Dense Fog",
+                                            "Dense Smoke",
+                                            "Dust Devil",
+                                            "Dust Storm",
+                                            "Funnel Cloud",
+                                            "Heavy Rain",
+                                            "High Surf",
+                                            "Lakeshore Flood",
+                                            "Seiche",
+                                            "Storm Surge/Tide",
+                                            "Tropical Depression",
+                                            "Tropical Storm",
+                                            "Volcanic Ash",
+                                            "Waterspout",
+                                            "Marine Dense Fog",
+                                            "Marine Tropical Storm",
+                                            "Sneakerwave",
+                                            "Tsunami",
+                                            "Hurricane",
+                                            "Hurricane (Typhoon)",
+                                            "Avalanche")
+                                  ))  
 
 
 
@@ -205,13 +240,13 @@ write_csv(storm_details_format, "../data/storm_details.csv")
 
 #for fatal events
 stormcount <- allfatalstorms |>
-  select(YEAR, EVENT_TYPE) |>
+  select(YEAR, EVENT_TYPE2) |>
   #making each combo of year/event into one string
-  unite(storm, YEAR, EVENT_TYPE, sep = ",") |>
+  unite(storm, YEAR, EVENT_TYPE2, sep = ",") |>
   #counting those to get the total amount of each
   count(storm) |>
   #splitting back into 2 columns
-  separate(storm, into = c("YEAR", "EVENT_TYPE"), sep = ",")
+  separate(storm, into = c("YEAR", "EVENT_TYPE2"), sep = ",")
 
 write_csv(stormcount, "../data/stormcount.csv")
 

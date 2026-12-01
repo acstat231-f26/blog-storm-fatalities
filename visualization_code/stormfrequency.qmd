@@ -26,6 +26,8 @@ library(patchwork)
 
 ```{r, echo: false}
 
+stormcount <- read.csv("../data/stormcount.csv")
+
 stormbar <- read.csv("../data/stormbar.csv")
 
 yearlystormtotal <- read.csv("../data/yearlystormtotal.csv")
@@ -42,7 +44,7 @@ propfatal <- read.csv("../data/propfatal.csv")
 stormbar$lesstypes = factor(stormbar$lesstypes, 
                             c("Floods", "Hail", "Heavy Rain", "Lightning", "Tornado", "Winds", "Other"))
 
-gfatal <- ggplot(stormbar, aes(x = YEAR, y = n, fill = lesstypes)) +
+gfatal <- ggplot(stormcount, aes(x = YEAR, y = n, fill = EVENT_TYPE2)) +
   geom_bar(stat = "identity", position = "stack") +
   scale_fill_viridis(discrete = TRUE, begin = 0.15, end = 0.9, option = "A") +
   labs(
@@ -57,12 +59,12 @@ gfatal <- ggplot(stormbar, aes(x = YEAR, y = n, fill = lesstypes)) +
   theme(legend.key.size = unit(1, "cm"),
         legend.text = element_text(size = 14),
         legend.title = element_text(size = 16),
-        plot.caption = element_text(size = 12)) +
+        plot.caption = element_text(size = 12)) #+
   #adding annotation to clarify relationship btwn graphs
-  annotate("text", x = 1986, y = 190,
-           label = "In 2011, there were 79,091 storm/weather events.\n269 (or ~0.34%) of those caused fatalities.",
-           size = 4.5) +
-  annotate("segment", x = 2003, y = 210, xend = 2010.5, yend = 250)
+  #annotate("text", x = 1986, y = 190,
+          # label = "In 2011, there were 79,091 storm/weather events.\n269 (or ~0.34%) of those caused fatalities.",
+          # size = 4.5) +
+  #annotate("segment", x = 2003, y = 210, xend = 2010.5, yend = 250)
   
 
 gprop <- ggplot(propfatal, aes(x = YEAR , y = prop)) +
