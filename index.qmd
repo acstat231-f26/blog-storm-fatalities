@@ -99,7 +99,7 @@ for(i in 1:n) {
 Now that we had nearly 2 gigabytes of storm information stored in our repository, we were free to start condensing and narrowing down the data into forms that were workable and suited our visualizations. We started by creating one big data frame for every "details" set and one for every "fatalities" set, which we then joined together using the  `EVENT_ID` variable which conveniently identifies every unique event across datasets. After this, we were finally able to trim down columns (our joined data frame had 60 variables!) and manipulate our data to create charts, maps, and tables, which you will see throughout this blog. 
 
 
-# US Storm Fatality Overview
+# Storm Fatality Overview
 
 The figure below acts as a summary of storms occurring between 1950 and 2026, or rather, the storms recorded by the NCEI during this time. The uppermost bar graph simply shows the total number of all types of weather events added up across these 77 years, reaching nearly 80,000 events in 2011. Below that is a graph displaying only the number of storms which resulted in at least one fatality, this time colored by different categories of weather event. While the shape of this bar chart follows a similar pattern to the first, it's important to note that this one is on a much smaller scale, with the peak in 2011 only being about 600 --- there are always very few fatal storms relative to the total number of storms. The lower graph illustrates this proportional difference, displaying the proportion of fatal storms over total storms in each year. 
 
@@ -180,7 +180,7 @@ gtotal / gfatal / gprop +
 ```
 
 <details>
-  <summary>Click to see details about storm categories...</summary>
+  <summary style="color: #0073e6; font-weight: bold;">Click to see details about storm categories...</summary>
 
   For the sake of visibility, the 40+ storm event types were collapsed into fewer categories. Similar events were grouped together, though some singular event types which already resulted in many fatalities were left alone. 
   Here are the breakdowns of each category that we created and their corresponding NCEI-designated subtypes:
@@ -193,7 +193,9 @@ gtotal / gfatal / gprop +
 * "Snowstorms": Blizzard, Hail, Heavy Snow, Ice Storm, Lake-Effect Snow, Sleet, Marine Hail, Winter Storm
 * "Other": Astronomical Low Tide, Debris Flow, Dense Fog, Dense Smoke, Dust Devil, Dust Storm, Funnel Cloud, Heavy Rain, High Surf, Lakeshore Flood, Seiche, Storm Surge/Tide, Tropical Depression, Tropical Storm, Volcanic Ash, Waterspout, Marine Dense Fog, Marine Tropical Storm, Sneakerwave, Tsunami, Hurricane, Hurricane (Typhoon), Avalanche
   
-Despite hurricanes being very significant weather events, the *number* of hurricanes was very low, and would not even be represented visually on the graph as its own category, so we collapsed it into "other". 
+Despite hurricanes being very significant weather events, the *number* of hurricanes was very low, and would not even be represented visually on the graph as its own category, so we collapsed it into "other".  
+
+\--------------------------------
 
 </details>
 
