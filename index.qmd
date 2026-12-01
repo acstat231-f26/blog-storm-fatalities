@@ -142,7 +142,7 @@ leaflet() |>
     popup = ~ popup_text,
     options = timesliderOptions(
       position = "topright",
-      timeAttribute = "fatality_date",                         
+      timeAttribute = "fatal_date",                         
       range = TRUE                            
     )
   ) |>
