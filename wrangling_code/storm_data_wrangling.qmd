@@ -146,7 +146,20 @@ data_geo_start <- storm_fatal_format |>
 write_csv(data_geo_start, "../data/FINAL_wrangled_storm.csv")
 ```
 
+```{r}
+storm_time <- read_csv("../data/FINAL_wrangled_storm.csv") |>
+  filter(contiguous_us) |>
+  arrange(fatality_date) |> 
+  mutate(
+    popup_text = paste0(
+      "<b>", EVENT_TYPE, "</b><br>",
+      YEAR, "<br>",
+      country_zone, ", ", 
+      STATE, "<br>",
+      "Deaths: ", deaths)) 
 
+write_csv(storm_time, "../data/spatial_storm.csv")
+```
 
 ```{r}
 #wrangling for bar chart purposes -- max
