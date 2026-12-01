@@ -28,10 +28,88 @@ library(leaflet)
 library(leaflet.extras2)
 library(ggspatial)
 library(tibble)
+library(patchwork)
 ```
 
 # Introduction 
 
+
+# US Storm Fatality Overview
+
+```{r}
+
+stormbar <- read.csv("data/stormbar.csv")
+
+yearlystormtotal <- read.csv("data/yearlystormtotal.csv")
+
+propfatal <- read.csv("data/propfatal.csv")
+
+```
+
+
+```{r, fig.width = 12, fig.height = 10}
+
+
+#reordering how the storm type will show up on the main bar chart
+stormbar$lesstypes = factor(stormbar$lesstypes, 
+                            c("Floods", "Hail", "Heavy Rain", "Lightning", "Tornado", "Winds", "Other"))
+
+gfatal <- ggplot(stormbar, aes(x = YEAR, y = n, fill = lesstypes)) +
+  geom_bar(stat = "identity", position = "stack") +
+  scale_fill_viridis(discrete = TRUE, begin = 0.15, end = 0.9, option = "A") +
+  labs(
+    title = "Amount of storms causing fatalities",
+    x = "",
+    y = "# of storms",
+    fill = "Type of storm",
+    caption = "Note the difference in scale between total storms and fatal storms."
+  ) +
+  theme_classic() +
+  #resizing legend and caption
+  theme(legend.key.size = unit(1, "cm"),
+        legend.text = element_text(size = 14),
+        legend.title = element_text(size = 16),
+        plot.caption = element_text(size = 12)) +
+  #adding annotation to clarify relationship btwn graphs
+  annotate("text", x = 1986, y = 190,
+           label = "In 2011, there were 79,091 storm/weather events.\n269 (or ~0.34%) of those caused fatalities.",
+           size = 4.5) +
+  annotate("segment", x = 2003, y = 210, xend = 2010.5, yend = 250)
+  
+
+gprop <- ggplot(propfatal, aes(x = YEAR , y = prop)) +
+  geom_bar(stat = "identity", fill = "black") +
+  labs(
+    title = "Proportion of storms causing fatalities",
+    x = "Year",
+    y = "% fatal") +
+  #changing y axis to show as percentages
+  scale_y_continuous(labels = scales::label_percent()) +
+  theme_classic()
+
+gtotal <- ggplot(yearlystormtotal, aes(x = YEAR, y = n)) +
+  #stat = "identity" to use n as height
+  geom_bar(stat = "identity", fill = "black") +
+  labs(
+    title = "Total number of storms",
+    x = "",
+    y = "# of storms"
+  ) +
+  theme_classic()
+  
+#using patchwork package to lay out all 3 plots as one 
+gtotal / gfatal / gprop +
+  #changing size of each plot
+  plot_layout(heights = c(2, 4, 2)) +
+  plot_annotation(
+    title = "Storms in the United States",
+    subtitle = "1950-2026, NOAA\n",
+    theme = theme(plot.title = element_text(size = 20, face = "bold"), 
+                  plot.subtitle = element_text(size = 15))
+  ) 
+
+
+```
 
 # Spatial Storm Map
 
@@ -61,7 +139,6 @@ leaflet() |>
   ) |>
   setView(lng = -96, lat = 38, zoom = 4)
 ```
-
 
 # Getting started
 
