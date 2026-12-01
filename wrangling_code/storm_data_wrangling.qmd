@@ -50,7 +50,7 @@ storm_fatal_data <- left_join(fatal_data, details_data, join_by(EVENT_ID))
 
 #shortening dataset columns and merging certain storm types
 storm_fatal_format <- storm_fatal_data |>
-  select(!c(FAT_YEARMONTH, FAT_DAY, FAT_TIME, BEGIN_YEARMONTH, BEGIN_DAY, BEGIN_TIME, END_YEARMONTH, END_DAY, END_TIME, SOURCE, CZ_TYPE, WFO, CATEGORY, BEGIN_DATE_TIME, END_DATE_TIME)) |>
+  select(!c(FAT_YEARMONTH, FAT_DAY, FAT_TIME, BEGIN_YEARMONTH, BEGIN_DAY, BEGIN_TIME, END_YEARMONTH, END_DAY, END_TIME, SOURCE, CZ_TYPE, WFO, CATEGORY, END_DATE_TIME)) |>
    mutate(
      EVENT_TYPE2 = fct_collapse(EVENT_TYPE,
                                   Floods = c("Flood", "Flash Flood", "Coastal Flood"),
@@ -62,8 +62,11 @@ storm_fatal_format <- storm_fatal_data |>
                                             "High Wind", "Strong Wind"),
                                   Winter = c("Winter Weather", "Winter Storm"),
                                   Lightning = c("Lightning", "Marine Lightning"),
-                                  Hurricane = c("Hurricane", "Hurricane (Typhoon)"))) 
+                                  Hurricane = c("Hurricane", "Hurricane (Typhoon)")))
+```
 
+
+```{r}
 #converting K and M to numbers, used resource: https://stackoverflow.com/questions/61987917/how-do-i-replace-k-and-m-with-thousands-and-millions
 damages_numeric <- storm_fatal_format |>
  separate(DAMAGE_PROPERTY,into = c("value","modifier"),
@@ -125,13 +128,15 @@ write_csv(damages_state, "../data/damages_state.csv")
 #code for mapping fatalities
 data_geo_start <- storm_fatal_format |>
   filter(DEATHS_DIRECT > 0 | DEATHS_INDIRECT > 0) |>
+  mutate(BEGIN_LON = ifelse(EVENT_ID==5475622, -89, BEGIN_LON), #add Katrina
+         BEGIN_LAT = ifelse(EVENT_ID==5475622, 28, BEGIN_LAT)) |>
+   mutate(BEGIN_LON = ifelse(EVENT_ID==1210858, -112, BEGIN_LON), #add Phoenix heatwave
+         BEGIN_LAT = ifelse(EVENT_ID==1210858, 33, BEGIN_LAT)) |>
   drop_na(BEGIN_LON, BEGIN_LAT) |> #eliminate storms that don't have a starting position 
-  mutate(fatality_date = as.Date(FATALITY_DATE, format = "%m/%d/%Y"), #make date clean
+  mutate(fatal_date = dmy_hms(BEGIN_DATE_TIME), 
+         fatal_date = if_else(year(fatal_date) > 2026, 
+                              fatal_date - years(100), fatal_date), #make date clean, and solve double digit year issue
     deaths = n(),
-    deaths_direct = sum(FATALITY_TYPE == "D"), 
-    deaths_indirect = sum(FATALITY_TYPE == "I"),
-    deaths_female = sum(FATALITY_SEX == "F", na.rm = TRUE),
-    deaths_male = sum(FATALITY_SEX == "M", na.rm = TRUE),
     median_age = median(FATALITY_AGE, na.rm = TRUE), 
     .by = EVENT_ID) |> #make each storm event its own row 
   distinct(EVENT_ID, .keep_all = TRUE) |>
@@ -150,10 +155,10 @@ write_csv(data_geo_start, "../data/FINAL_wrangled_storm.csv")
 ```{r}
 storm_time <- read_csv("../data/FINAL_wrangled_storm.csv") |>
   filter(contiguous_us) |>
-  arrange(fatality_date) |> 
+  arrange(fatal_date) |> 
   mutate(
     popup_text = paste0(
-      "<b>", EVENT_TYPE, "</b><br>",
+      "<b>", EVENT_TYPE2, "</b><br>",
       YEAR, "<br>",
       country_zone, ", ", 
       STATE, "<br>",
