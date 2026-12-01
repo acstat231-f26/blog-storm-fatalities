@@ -56,7 +56,7 @@ Thanks to the NCEI (National Centers for Environmental Information), part of the
 ## Scraping & Wrangling
 
 ```{r}
-include_graphics("data/little-rain-tornado-rainstorm.gif")
+include_graphics("data/stormgif.gif")
 ```
 
 We didn't want to individually download all 154 files we needed for this project. Instead, we created a .R file to write some code which could do it all for us. The file names were all formatted as follows: "StormEvents_ **file type** -ftp_v1.0_d **year** _c **date updated** .csv.gz", giving us several consistent patterns to work off of. After feeding it the url for the page, we used inspect element to trace where the links were located, and collected all of their names as a data frame. 
