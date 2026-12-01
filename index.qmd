@@ -30,6 +30,39 @@ library(ggspatial)
 library(tibble)
 ```
 
+# Introduction 
+
+
+# Spatial Storm Map
+
+```{r, echo: false, message=FALSE}
+storm <- read_csv("data/spatial_storm.csv")
+
+storm_spatial <- storm |> st_as_sf(coords = c("BEGIN_LON", "BEGIN_LAT"), crs = 4326)      
+
+storm_color <- colorFactor("plasma", domain = storm_spatial$EVENT_TYPE)
+
+leaflet() |>
+   addTiles() |>
+  addTimeslider(
+    data = storm_spatial,
+    radius = ~ sqrt(deaths) * 2,              
+    color = ~ storm_color(EVENT_TYPE),
+    fillColor = ~ storm_color(EVENT_TYPE),
+    weight = 1,
+    opacity = 0.8,
+    fillOpacity = 0.5,
+    popup = ~ popup_text,
+    options = timesliderOptions(
+      position = "topright",
+      timeAttribute = "fatality_date",                         
+      range = TRUE                            
+    )
+  ) |>
+  setView(lng = -96, lat = 38, zoom = 4)
+```
+
+
 # Getting started
 
 This is an example of a Quarto website. All the [Quarto markdown features](https://quarto.org/docs/authoring/markdown-basics.html) we learned for formatting text, adding headings and subheadings, adding code and output, adding labels and captions and whatnot work as usual. 
@@ -191,34 +224,10 @@ The syntax "[ [1], [1,1] ]" indicates that we have three pieces of content that 
 
 ::: {layout="[ [1], [1,1] ]"}
 
-### Row 1 Spatial Storm Map
+### Row 1 
 
 ```{r}
 
-storm <- read_csv("data/spatial_storm.csv")
-
-storm_spatial <- storm |> st_as_sf(coords = c("BEGIN_LON", "BEGIN_LAT"), crs = 4326)      
-
-storm_color <- colorFactor("plasma", domain = storm_spatial$EVENT_TYPE)
-
-leaflet() |>
-   addTiles() |>
-  addTimeslider(
-    data = storm_spatial,
-    radius = ~ sqrt(deaths) * 2,              
-    color = ~ storm_color(EVENT_TYPE),
-    fillColor = ~ storm_color(EVENT_TYPE),
-    weight = 1,
-    opacity = 0.8,
-    fillOpacity = 0.5,
-    popup = ~ popup_text,
-    options = timesliderOptions(
-      position = "topright",
-      timeAttribute = "fatality_date",                         
-      range = TRUE                            
-    )
-  ) |>
-  setView(lng = -96, lat = 38, zoom = 4)
 ```
 
 
