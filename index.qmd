@@ -5,7 +5,7 @@ author:
 - "Marie Wheeler"
 - "Parker Smith"
 - "Max Sugarman"
-abstract: "A brief abstract summarizing your project is required here. This abstract, along with the first image or figure in your blog, will be used as a preview to your blog on the course's landing page for all the blogs."
+abstract: "From 1950 to the present, a public storm database has been consistently updated with records on all storms across the United States. These records include pertinent information on storm location and severity based on the number of fatalities and total property damage. For our project, we examined the fatalities caused by various storms, mapped the storm locations over time, and looked at the amount of property damage resulting from these storms."
 bibliography: bib/library.bib
 nocite: "@*"
 ---
