@@ -350,9 +350,15 @@ Fig 3. Property damage due to hurricanes each year in the 21st century by state 
 
 total_damages_21 <- read_csv("data/total_damages_21.csv")
 
-storm_table <- total_damages_21 |>
+total_damages <- total_damages_21 |> mutate(
+    format_property = label_number(prefix = "$", scale_cut = 
+                                     cut_short_scale())
+    (total_property)
+  )
+
+storm_table <- total_damages |>
   rename(Storm = EVENT_TYPE2,
-         Damage = total_property) |>
+         Damage = format_property) |>
   select(Storm, Damage) |>
   slice(1:10) |>
   kable() |>
