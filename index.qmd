@@ -361,3 +361,9 @@ storm_table
 ```
 Table 1. Top 10 storm types with the highest property damage in the United States from 2000 to 2026. 
 
+# Conclusion
+```{r}
+include_graphics("data/stopgiphy.gif")
+```
+NOAA's storm data has provided us invaluable insight into the history of storms in the US. By wrangling, we were able to visualize in some interesting ways the stories this incredibly large data set tells. We thus have three takeaways: 1. Storms are increasing in frequency, and also slightly increasing in fatality, 2. Tornadoes are less deadly as they used to be, and 3. Hurricane Katrina was comparably one of the worst storms in modern US history. For the sake of understanding our climate and climate change, these findings are valuable. As in the case of tornadoes, one can see how improved data collection and monitoring can save lives. Earth has some of the most dramatic weather in the solar system and with climate change fatal storms are not going away anytime soon. The best we can do is try to understand our tempestuous blue marble. 
+
