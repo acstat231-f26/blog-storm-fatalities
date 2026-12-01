@@ -60,7 +60,7 @@ gfatal <- ggplot(stormcount, aes(x = YEAR, y = n, fill = EVENT_TYPE2)) +
         plot.caption = element_text(size = 12)) +
   #adding annotation to clarify relationship btwn graphs
   annotate("text", x = 1978, y = 460,
-           label = "In 2011, there were 79,091 storm/weather events.\n639 (or ~0.81%) of those caused deaths",
+           label = "In 2011, there were 79,091 storm/weather events.\n639 (or ~0.81%) of those caused deaths.",
            size = 4.5) +
   annotate("segment", x = 1997, y = 480, xend = 2011, yend = 610)
   
