@@ -2,7 +2,7 @@
 title: "Storm Frequency visualization"
 author: "Max Sugarman"
 date: "2026-10-25"
-format: pdf
+format: html
 ---
 ```{r}
 #| include: false
