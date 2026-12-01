@@ -180,7 +180,7 @@ gtotal / gfatal / gprop +
 ```
 
 <details>
-  <summary style="color: #0073e6; font-weight: bold;">Click to see details about storm categories...</summary>
+  <summary style="color: #E95420; font-weight: bold;">Click to see details about storm categories...</summary>
 
   For the sake of visibility, the 40+ storm event types were collapsed into fewer categories. Similar events were grouped together, though some singular event types which already resulted in many fatalities were left alone. 
   Here are the breakdowns of each category that we created and their corresponding NCEI-designated subtypes:
