@@ -166,7 +166,7 @@ write_csv(storm_time, "../data/spatial_storm.csv")
 #wrangling for bar chart purposes -- max
 
 
-#taking parkers code but keeping all events
+#taking parker's code but keeping all events
 allfatalstorms <- storm_fatal_format |>
   filter(DEATHS_DIRECT > 0 | DEATHS_INDIRECT > 0) |>
   mutate(fatality_date = as.Date(FATALITY_DATE, format = "%m/%d/%Y"), #make date clean
@@ -177,6 +177,7 @@ allfatalstorms <- storm_fatal_format |>
   mutate(ID = str_to_lower(STATE), 
          #add a binary variable for 48 state map later
          country_zone = str_to_title(CZ_NAME), contiguous_us = between(BEGIN_LON, -125, -66) & between(BEGIN_LAT, 24, 50),
+         #recategorizing event types.... a lot
          EVENT_TYPE2 = fct_collapse(EVENT_TYPE,
                                   Floods = c("Flood", "Flash Flood", "Coastal Flood", "Lakeshore Flood"),
                                   Winds = c("Thunderstorm Wind", 
