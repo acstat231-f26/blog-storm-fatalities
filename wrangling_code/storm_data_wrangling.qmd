@@ -259,25 +259,15 @@ allstormcount <- storm_details_format |>
 
 write_csv(allstormcount, "../data/allstormcount.csv")
 
-#limiting event types more
-stormbar <- stormcount |>
-  mutate(lesstypes = fct_collapse(EVENT_TYPE,
-                                  Floods = c("Flood", "Flash Flood"),
-                                  Winds = c("Thunderstorm Wind", 
-                                            "Marine Thunderstorm Wind", 
-                                            "Marine Strong Wind", 
-                                            "Marine High Wind"),
-                                  Lightning = c("Lightning", "Marine Lightning"),
-                                  Other = c("Waterspout", "Dust Devil", "Debris Flow", "Funnel Cloud")))
-
-write_csv(stormbar, "../data/stormbar.csv")
-
 
 #counting up the total number of storms/fatal storms per
 #year for both datasets 
 yearlystormtotal <- allstormcount |>
   group_by(YEAR) |>
   summarise(n = sum(n))
+#this one wasn't an integer but the other one was for some reason?
+yearlystormtotal <- yearlystormtotal |> 
+  mutate(YEAR = as.integer(YEAR))
 
 write_csv(yearlystormtotal, "../data/yearlystormtotal.csv")
 

@@ -28,8 +28,6 @@ library(patchwork)
 
 stormcount <- read.csv("../data/stormcount.csv")
 
-stormbar <- read.csv("../data/stormbar.csv")
-
 yearlystormtotal <- read.csv("../data/yearlystormtotal.csv")
 
 propfatal <- read.csv("../data/propfatal.csv")
@@ -41,8 +39,8 @@ propfatal <- read.csv("../data/propfatal.csv")
 
 
 #reordering how the storm type will show up on the main bar chart
-stormbar$lesstypes = factor(stormbar$lesstypes, 
-                            c("Floods", "Hail", "Heavy Rain", "Lightning", "Tornado", "Winds", "Other"))
+stormcount$EVENT_TYPE2 = factor(stormcount$EVENT_TYPE2, 
+                            c("Cold", "Floods", "Heat", "Lightning", "Rip Current", "Snowstorms", "Tornado", "Winds", "Other"))
 
 gfatal <- ggplot(stormcount, aes(x = YEAR, y = n, fill = EVENT_TYPE2)) +
   geom_bar(stat = "identity", position = "stack") +
