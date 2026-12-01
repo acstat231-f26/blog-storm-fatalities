@@ -1,0 +1,85 @@
+---
+title: "The Data"
+#author: "Max Sugarman"
+---
+```{r}
+#| label: setup
+#| include: false
+
+# Improve digit display and NA display for kable tables
+options(scipen = 1, knitr.kable.NA = "")
+
+# Load necessary packages
+library(tidyverse)
+library(knitr)
+library(kableExtra)
+library(sf)
+library(maps)
+library(ggplot2)
+library(viridis)
+library(sf)
+library(leaflet)
+library(leaflet.extras2)
+library(ggspatial)
+library(tibble)
+library(patchwork)
+library(plotly)
+library(gapminder)
+library(ggiraph)
+library(ggbreak)
+library(ggforce)
+library(scales)
+library(knitr)
+```
+
+### Additional information about our scraping & wrangling process
+<br>
+Thanks to the NCEI (National Centers for Environmental Information), part of the NOAA (National Oceanic and Atmospheric Administration), massive sets of data on storm events, climatology, and even *paleo*climatology are publicly accessible online, dating back to the 1950s in the case of storm events. This storm database that we chose to focus on exists as an online webpage of hundreds of spreadsheet download links: a separate "details", "locations", and "fatalities" file for each and every year since 1950. "Details" contains general information about each event --- location, time, event type, et cetera. "Fatalities" files list events that resulted in deaths, as well as information about the victim and cause of death. Because we wanted to look into the impact of storms, including their fatalities, we wanted to scrape all of the "details" and "fatalities" files, and left the "locations" because "details" already included the longitue and latitude coordinates we needed for our work.
+```{r}
+include_graphics("data/giphystorm.gif")
+```
+
+## Scraping & Wrangling
+
+```{r}
+include_graphics("data/stormgif.gif")
+```
+
+We didn't want to individually download all 154 files we needed for this project. Instead, we created a .R file to write some code which could do it all for us. The file names were all formatted as follows: "StormEvents_ **file type** -ftp_v1.0_d **year** _c **date updated** .csv.gz", giving us several consistent patterns to work off of. After feeding it the url for the page, we used inspect element to trace where the links were located, and collected all of their names as a data frame. 
+
+```markdown
+#collecting all links from the page
+file_hrefs <- storm_url |>
+  read_html() |> 
+  html_elements("tbody > tr > td > a") |>
+  html_attr("href")
+
+#formatting files names as a tibble for wrangling
+files_df <- tibble(url = file_hrefs) 
+```
+
+Once we had this set up, we could simply filter this data frame twice (once for file names including the word "details", and once for "fatalities"), and turn each resulting data frame into a character string so that we could easily run it through a `for()` loop which would download every file we wanted on the page and unzip it for us. 
+
+```markdown
+#setting destination file names
+#data is from 1950 to 2026
+year <- 1950:2026
+filenames_details <- paste0("raw_data/details", year, ".csv.gz")
+filenames_fatal <- paste0("raw_data/fatalities", year, ".csv.gz")
+
+
+#download and unzip all csv files
+n=length(year)
+
+download.file(url = details, destfile = filenames_details)
+for(i in 1:n) {
+  R.utils::gunzip(filenames_details[i])
+}
+
+download.file(url = fatalities, destfile = filenames_fatal)
+for(i in 1:n) {
+  R.utils::gunzip(filenames_fatal[i])
+}
+```
+
+Now that we had nearly 2 gigabytes of storm information stored in our repository, we were free to start condensing and narrowing down the data into forms that were workable and suited our visualizations. We started by creating one big data frame for every "details" set and one for every "fatalities" set, which we then joined together using the  `EVENT_ID` variable which conveniently identifies every unique event across datasets. After this, we were finally able to trim down columns (our joined data frame had 60 variables!) and manipulate our data to create charts, maps, and tables, which you will see throughout this blog. 

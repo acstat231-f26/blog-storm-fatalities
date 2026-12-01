@@ -47,59 +47,8 @@ include_graphics("data/little-rain-tornado-rainstorm.gif")
 
 With its geographic variety, the United States experiences various storms throughout a single year. These range from hurricanes and flooding to tornadoes and blizzards. Therefore, a public storm database [@noaastormdata] exists that contains information on each storm, starting in 1950 and is still updated in the present. Various csv files exist for each year, containing information on the storm type, fatalities, locations, and other details such as property damage. Homeowners, farmers, and residents in the United States would find this data valuable for determining the best states to move to, along with how to consider protecting their property and families. Below, we provide visualizations that allow for easy access to this information by displaying storm fatalities, where these storms occur over time, and the property damage caused by them.
 
-# Our Data
-```{r}
-include_graphics("data/giphystorm.gif")
-```
-Thanks to the NCEI (National Centers for Environmental Information), part of the NOAA (National Oceanic and Atmospheric Administration), massive sets of data on storm events, climatology, and even *paleo*climatology are publicly accessible online, dating back to the 1950s in the case of storm events. This storm database that we chose to focus on exists as an online webpage of hundreds of spreadsheet download links: a separate "details", "locations", and "fatalities" file for each and every year since 1950. "Details" contains general information about each event --- location, time, event type, et cetera. "Fatalities" files list events that resulted in deaths, as well as information about the victim and cause of death. Because we wanted to look into the impact of storms, including their fatalities, we wanted to scrape all of the "details" and "fatalities" files, and left the "locations" because "details" already included the location data we needed for our work (longitude and latitude coordinates).
 
-## Scraping & Wrangling
-
-```{r}
-include_graphics("data/stormgif.gif")
-```
-
-We didn't want to individually download all 154 files we needed for this project. Instead, we created a .R file to write some code which could do it all for us. The file names were all formatted as follows: "StormEvents_ **file type** -ftp_v1.0_d **year** _c **date updated** .csv.gz", giving us several consistent patterns to work off of. After feeding it the url for the page, we used inspect element to trace where the links were located, and collected all of their names as a data frame. 
-
-```markdown
-#collecting all links from the page
-file_hrefs <- storm_url |>
-  read_html() |> 
-  html_elements("tbody > tr > td > a") |>
-  html_attr("href")
-
-#formatting files names as a tibble for wrangling
-files_df <- tibble(url = file_hrefs) 
-```
-
-Once we had this set up, we could simply filter this data frame twice (once for file names including the word "details", and once for "fatalities"), and turn each resulting data frame into a character string so that we could easily run it through a `for()` loop which would download every file we wanted on the page and unzip it for us. 
-
-```markdown
-#setting destination file names
-#data is from 1950 to 2026
-year <- 1950:2026
-filenames_details <- paste0("raw_data/details", year, ".csv.gz")
-filenames_fatal <- paste0("raw_data/fatalities", year, ".csv.gz")
-
-
-#download and unzip all csv files
-n=length(year)
-
-download.file(url = details, destfile = filenames_details)
-for(i in 1:n) {
-  R.utils::gunzip(filenames_details[i])
-}
-
-download.file(url = fatalities, destfile = filenames_fatal)
-for(i in 1:n) {
-  R.utils::gunzip(filenames_fatal[i])
-}
-```
-
-Now that we had nearly 2 gigabytes of storm information stored in our repository, we were free to start condensing and narrowing down the data into forms that were workable and suited our visualizations. We started by creating one big data frame for every "details" set and one for every "fatalities" set, which we then joined together using the  `EVENT_ID` variable which conveniently identifies every unique event across datasets. After this, we were finally able to trim down columns (our joined data frame had 60 variables!) and manipulate our data to create charts, maps, and tables, which you will see throughout this blog. 
-
-
-# Storm Fatality Overview
+# Storm Events Overview
 
 The figure below acts as a summary of storms occurring between 1950 and 2026, or rather, the storms recorded by the NCEI during this time. The uppermost bar graph simply shows the total number of all types of weather events added up across these 77 years, reaching nearly 80,000 events in 2011. Below that is a graph displaying only the number of storms which resulted in at least one fatality, this time colored by different categories of weather event. While the shape of this bar chart follows a similar pattern to the first, it's important to note that this one is on a much smaller scale, with the peak in 2011 only being about 600 --- there are always very few fatal storms relative to the total number of storms. The lower graph illustrates this proportional difference, displaying the proportion of fatal storms over total storms in each year. 
 
@@ -124,7 +73,7 @@ stormcount$EVENT_TYPE2 = factor(stormcount$EVENT_TYPE2,
 
 gfatal <- ggplot(stormcount, aes(x = YEAR, y = n, fill = EVENT_TYPE2)) +
   geom_bar(stat = "identity", position = "stack") +
-  scale_fill_viridis(discrete = TRUE, begin = 0.15, end = 0.9, option = "A") +
+  scale_fill_viridis(discrete = TRUE, option = "turbo") +
   labs(
     title = "Number of storms causing fatalities",
     x = "",
@@ -203,7 +152,8 @@ Why do we have this odd shape in our top two graphs? We have to remember that th
 
 # Spatial Storm Map
 
-For fatal weather events that had given origin points in the NOAA data set, we created a spatial map to visualize their geographic patterns from 1950-2025. The map is interactive, so the user can zoom and click on individual storms for more information. Three very deadly storms, as indicated by their large radius, are hurricane Katrina, a tornado in Jasper, Misouri, and the heat wave episode in Phoenix during COVID. Katrina is by far the deadliest storm in the data set. Using the slider, one can see the decreasing prevalence of fatal tornadoes. As Washington Post headline in 2024 [@tornadoes] read, "Tornadoes tore across the country. Why weren’t they deadlier?" The answer, the author argues is improved monitoring technology and "sheer luck" that most tornadoes hit during daylight hours. The map also allows one to see that most fatalities occur in the south. It should be noted that due to the constraint that NOAA had to provide a location coordinate for the event to be plotted on the map, some deadly storms and storm types are not plotted below. For example, Katrina was not the only deadly hurricane. We manually put in Katrina's location data, so we could see it compared to other deadly storms. Still, this visualization allows one to see spatially and temporally fatal storms in the US.     
+For fatal weather events that had given origin points in the NOAA data set, we created a spatial map to visualize their geographic patterns from 1950-2025. The map is interactive, so the user can zoom and click on individual storms for more information. Three very deadly storms, as indicated by their large radius, are hurricane Katrina, a tornado in Jasper, Misouri, and the heat wave episode in Phoenix during COVID. Katrina is by far the deadliest storm in the data set. Using the slider, one can see the decreasing prevalence of fatal tornadoes. As Washington Post headline in 2024 [@tornadoes] read, "Tornadoes tore across the country. Why weren’t they deadlier?" The answer, the author argues is improved monitoring technology and "sheer luck" that most tornadoes hit during daylight hours. The map also allows one to see that most fatalities occur in the south.  
+It should be noted that due to the constraint that NOAA had to provide a location coordinate for the event to be plotted on the map, some deadly storms and storm types are not plotted below. For example, Katrina was not the only deadly hurricane. We manually put in Katrina's location data, so we could see it compared to other deadly storms. Still, this visualization allows one to see spatially and temporally fatal storms in the US.     
 
 ```{r, echo: false, message=FALSE}
 storm <- read_csv("data/spatial_storm.csv")
