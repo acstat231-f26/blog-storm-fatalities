@@ -174,7 +174,9 @@ write_csv(storm_time, "../data/spatial_storm.csv")
 #taking parker's code but keeping all events
 allfatalstorms <- storm_fatal_format |>
   filter(DEATHS_DIRECT > 0 | DEATHS_INDIRECT > 0) |>
-  mutate(fatality_date = as.Date(FATALITY_DATE, format = "%m/%d/%Y"), #make date clean
+    mutate(fatal_date = dmy_hms(BEGIN_DATE_TIME), 
+         fatal_date = if_else(year(fatal_date) > 2026, 
+                              fatal_date - years(100), fatal_date), #make date clean
     deaths = n(),
     median_age = median(FATALITY_AGE, na.rm = TRUE), 
     .by = EVENT_ID) |> #make each storm event its own row 
