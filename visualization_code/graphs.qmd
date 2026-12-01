@@ -215,4 +215,4 @@ storm_table <- total_damages_21 |>
 storm_table
 
 ```
-Table 1. Property damage by storm in the United States from 2000 to 2026. 
+Table 1. Top 10 storm types with the highest property damage in the United States from 2000 to 2026. 
