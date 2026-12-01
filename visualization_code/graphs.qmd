@@ -4,7 +4,7 @@ format: html
 editor: visual
 ---
 
-```{r}
+```{r, echo = FALSE}
 library(readr)
 library(dplyr)
 library(stringr)
@@ -22,7 +22,7 @@ library(kableExtra)
 library(sf)
 ```
 
-```{r}
+```{r, echo = FALSE}
 #damages visualizations
 #graphing for each storm type
 #added sub graphs for when there are high outliers so the lower values are more distinct
@@ -117,7 +117,7 @@ ggplotly(hurricane_graph)
 
 ```
 
-```{r}
+```{r, echo = FALSE}
 #total property damage per state, showing which storms are causing this
 
 damages_state <- read_csv("../data/damages_state.csv")
@@ -187,7 +187,7 @@ damages_state_graph_2 <- damages_state |>
 ggplotly(damages_state_graph_2)
 ```
 
-```{r}
+```{r, echo = FALSE}
 #table for storm damage
 
 total_damages_21 <- read_csv("../data/total_damages_21.csv")
