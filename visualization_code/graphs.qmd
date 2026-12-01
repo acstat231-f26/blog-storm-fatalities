@@ -1,5 +1,5 @@
 ---
-title: "graph_visual"
+title: "Propery Damage"
 format: html
 editor: visual
 ---
@@ -22,100 +22,7 @@ library(kableExtra)
 library(sf)
 ```
 
-```{r, echo = FALSE, message=FALSE, warning=FALSE}
-#damages visualizations
-#graphing for each storm type
-#added sub graphs for when there are high outliers so the lower values are more distinct
-
-damages <- read_csv("../data/damages.csv")
-
-#color pallette
-states <- sort(unique(damages$STATE))
-state_colors <- setNames(scales::hue_pal()(length(states)), states)
-
-
-floods_low_graph <- damages |>
-  filter(EVENT_TYPE2 =="Floods", YEAR >= 2000) |>
-  ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
-  geom_point()+
-  #scale_fill_manual(values = state_colors) +
-  ylim(0, 600000000) +
-  labs(
-    x = "Year",
-    y = "Total Cost of Property Damage",
-    title = "Property Damage Caused by Floods Subset"
-  ) +
-  theme_bw()+
-  theme(plot.title = element_text(hjust = 0.5))
-
-ggplotly(floods_low_graph)
-
-
-floods_high_graph <- damages |>
-  filter(EVENT_TYPE2 =="Floods", YEAR >= 2000) |>
-  ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
-  geom_point() +
-  #scale_fill_manual(values = state_colors) +
-  labs(
-    x = "Year",
-    y = "Total Cost of Property Damage",
-    title = "Property Damage Caused by Floods"
-  ) +
-  theme_bw()+
-  theme(plot.title = element_text(hjust = 0.5))
-
-ggplotly(floods_high_graph)
-
-tornado_low_graph <- damages |>
-  filter(EVENT_TYPE2 =="Tornado", YEAR >= 2000) |>
-  ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
-  geom_point() +
-  ylim(0, 3150000000) +
- # scale_fill_manual(values = state_colors) +
-  labs(
-    x = "Year",
-    y = "Total Cost of Property Damage",
-    title = "Property Damage Caused by Tornado Subset"
-  ) +
-  theme_bw()+
-  theme(plot.title = element_text(hjust = 0.5))
-
-ggplotly(tornado_low_graph)
-
-
-tornado_high_graph <- damages |>
-  filter(EVENT_TYPE2 =="Tornado", YEAR >= 2000) |>
-  ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
-  geom_point() +
- # scale_fill_manual(values = state_colors) +
-  labs(
-    x = "Year",
-    y = "Total Cost of Property Damage",
-    title = "Property Damage Caused by Tornado"
-  ) +
-  theme_bw()+
-  theme(plot.title = element_text(hjust = 0.5))
-
-ggplotly(tornado_high_graph)
-
-
-
-hurricane_graph <- damages |>
-  filter(EVENT_TYPE2 =="Hurricane", YEAR >= 2000) |>
-  ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
-  geom_point() +
-  #scale_fill_manual(values = state_colors) +
-  labs(
-    x = "Year",
-    y = "Total Cost of Property Damage",
-    title = "Property Damage Caused by Hurricanes"
-  ) +
-  theme_bw() +
-  theme(plot.title = element_text(hjust = 0.5))
-
-ggplotly(hurricane_graph)
-
-```
+Information pertaining to the total property damage by each storm was also included in the public records. From 1950 to 2026, Louisiana had the highest property damage, mainly caused by hurricanes, followed by Alabama, Texas, and Florida with the majority of property damage due to some combination of floods, hurricanes, and tornados. (Fig. 1). This is an expected result, since all three are along the coast and therefore would be subjected to these storms, particularly hurricanes and flooding. Opposing these are the areas with the least amount of property damage caused by storms: the District of Columbia, Rhode Island, Hawaii, and Montana (Fig. 2). Once again, this is an expected result since three of the four are geographically small and therefore contain less infrastructure for a storm to impact. 
 
 ```{r, echo = FALSE, message=FALSE, warning=FALSE}
 #total property damage per state, showing which storms are causing this
@@ -162,6 +69,10 @@ damages_state_graph_1 <- damages_state |>
   )
 ggplotly(damages_state_graph_1)
 
+```
+Fig 1. Total property damage resulting from each storm type from 1950 to 2026. The 26 states and territories with the highest monetary damage are displayed.
+
+```{r, echo = FALSE, message=FALSE, warning=FALSE}
 damages_state_graph_2 <- damages_state |>
   filter_out(total_property == "0") |>
   filter(STATE %in% c("VERMONT", "NEBRASKA", "SOUTH CAROLINA", 
@@ -186,6 +97,107 @@ damages_state_graph_2 <- damages_state |>
   )
 ggplotly(damages_state_graph_2)
 ```
+Fig 2. Total property damage resulting from each storm type from 1950 to 2026. The 28 states and territories with the lowest monetary damage are displayed.
+
+
+The majority of recorded storms before the 21st century were tornados. Therefore, for examining property damage by year, we examined only storms that occurred from 2000 to 2026. Of these, hurricanes, floods, and tornados resulted in the highest monetary damage (Table 1). Therefore, we chose to look at states affected by hurricanes, since these storms resulted in the most monetary damages. For hurricanes, the greatest amount of property damage was inflicted in 2005 in both Louisiana and Mississippi, corresponding to Hurricane Katrina (Fig. 3) Additionally, from 2016-2018 Florida experienced high property damage, as did Louisiana in 2020 and 2021 (Fig. 3). These are all states on the coast, and understanding the severity of damage is important for current residents or those considering moving to these areas.
+
+```{r, echo = FALSE, message=FALSE, warning=FALSE}
+#damages visualizations
+#graphing for each storm type
+#added sub graphs for when there are high outliers so the lower values are more distinct
+
+damages <- read_csv("../data/damages.csv")
+
+#color pallette
+states <- sort(unique(damages$STATE))
+state_colors <- setNames(scales::hue_pal()(length(states)), states)
+
+
+# floods_low_graph <- damages |>
+#   filter(EVENT_TYPE2 =="Floods", YEAR >= 2000) |>
+#   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
+#   geom_point()+
+#   #scale_fill_manual(values = state_colors) +
+#   ylim(0, 600000000) +
+#   labs(
+#     x = "Year",
+#     y = "Total Cost of Property Damage",
+#     title = "Property Damage Caused by Floods Subset"
+#   ) +
+#   theme_bw()+
+#   theme(plot.title = element_text(hjust = 0.5))
+# 
+# ggplotly(floods_low_graph)
+# 
+# 
+# floods_high_graph <- damages |>
+#   filter(EVENT_TYPE2 =="Floods", YEAR >= 2000) |>
+#   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
+#   geom_point() +
+#   #scale_fill_manual(values = state_colors) +
+#   labs(
+#     x = "Year",
+#     y = "Total Cost of Property Damage",
+#     title = "Property Damage Caused by Floods"
+#   ) +
+#   theme_bw()+
+#   theme(plot.title = element_text(hjust = 0.5))
+# 
+# ggplotly(floods_high_graph)
+# 
+# tornado_low_graph <- damages |>
+#   filter(EVENT_TYPE2 =="Tornado", YEAR >= 2000) |>
+#   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
+#   geom_point() +
+#   ylim(0, 3150000000) +
+#  # scale_fill_manual(values = state_colors) +
+#   labs(
+#     x = "Year",
+#     y = "Total Cost of Property Damage",
+#     title = "Property Damage Caused by Tornado Subset"
+#   ) +
+#   theme_bw()+
+#   theme(plot.title = element_text(hjust = 0.5))
+# 
+# ggplotly(tornado_low_graph)
+# 
+# 
+# tornado_high_graph <- damages |>
+#   filter(EVENT_TYPE2 =="Tornado", YEAR >= 2000) |>
+#   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
+#   geom_point() +
+#  # scale_fill_manual(values = state_colors) +
+#   labs(
+#     x = "Year",
+#     y = "Total Cost of Property Damage",
+#     title = "Property Damage Caused by Tornado"
+#   ) +
+#   theme_bw()+
+#   theme(plot.title = element_text(hjust = 0.5))
+# 
+# ggplotly(tornado_high_graph)
+
+
+
+hurricane_graph <- damages |>
+  filter(EVENT_TYPE2 =="Hurricane", YEAR >= 2000) |>
+  ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
+  geom_point() +
+  #scale_fill_manual(values = state_colors) +
+  labs(
+    x = "Year",
+    y = "Total Cost of Property Damage",
+    title = "Property Damage Caused by Hurricanes"
+  ) +
+  theme_bw() +
+  theme(plot.title = element_text(hjust = 0.5))
+
+ggplotly(hurricane_graph)
+
+```
+Fig 3. Property damage due to hurricanes each year in the 21st century by state and territory.
+
 
 ```{r, echo = FALSE, message=FALSE, warning=FALSE}
 #table for storm damage
@@ -203,3 +215,4 @@ storm_table <- total_damages_21 |>
 storm_table
 
 ```
+Table 1. Property damage by storm in the United States from 2000 to 2026. 
