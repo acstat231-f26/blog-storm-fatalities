@@ -20,6 +20,14 @@ library(tidyverse)
 library(knitr)
 library(kableExtra)
 library(sf)
+library(maps)
+library(ggplot2)
+library(viridis)
+library(sf)
+library(leaflet)
+library(leaflet.extras2)
+library(ggspatial)
+library(tibble)
 ```
 
 # Getting started
@@ -186,24 +194,17 @@ The syntax "[ [1], [1,1] ]" indicates that we have three pieces of content that 
 ### Row 1 Spatial Storm Map
 
 ```{r}
-storm_time <- read_csv("../data/FINAL_wrangled_storm.csv") |>
-  filter(contiguous_us) |>
-  arrange(fatality_date) |> 
-  mutate(
-    popup_text = paste0(
-      "<b>", EVENT_TYPE, "</b><br>",
-      YEAR, "<br>",
-      country_zone, ", ", 
-      STATE, "<br>",
-      "Deaths: ", deaths)) |>                                
-  st_as_sf(coords = c("BEGIN_LON", "BEGIN_LAT"), crs = 4326)      
 
-storm_color <- colorFactor("magma", domain = storm_time$EVENT_TYPE)
+storm <- read_csv("data/spatial_storm.csv")
+
+storm_spatial <- storm |> st_as_sf(coords = c("BEGIN_LON", "BEGIN_LAT"), crs = 4326)      
+
+storm_color <- colorFactor("plasma", domain = storm_spatial$EVENT_TYPE)
 
 leaflet() |>
    addTiles() |>
   addTimeslider(
-    data = storm_time,
+    data = storm_spatial,
     radius = ~ sqrt(deaths) * 2,              
     color = ~ storm_color(EVENT_TYPE),
     fillColor = ~ storm_color(EVENT_TYPE),
