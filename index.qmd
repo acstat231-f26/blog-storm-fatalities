@@ -210,15 +210,15 @@ storm <- read_csv("data/spatial_storm.csv")
 
 storm_spatial <- storm |> st_as_sf(coords = c("BEGIN_LON", "BEGIN_LAT"), crs = 4326)      
 
-storm_color <- colorFactor("plasma", domain = storm_spatial$EVENT_TYPE)
+storm_color <- colorFactor("Set1", domain = storm_spatial$EVENT_TYPE2)
 
 leaflet() |>
    addTiles() |>
   addTimeslider(
     data = storm_spatial,
     radius = ~ sqrt(deaths) * 2,              
-    color = ~ storm_color(EVENT_TYPE),
-    fillColor = ~ storm_color(EVENT_TYPE),
+    color = ~ storm_color(EVENT_TYPE2),
+    fillColor = ~ storm_color(EVENT_TYPE2),
     weight = 1,
     opacity = 0.8,
     fillOpacity = 0.5,
@@ -226,8 +226,15 @@ leaflet() |>
     options = timesliderOptions(
       position = "topright",
       timeAttribute = "fatal_date",                         
-      range = TRUE                            
-    )
+      range = TRUE,
+      alwaysShowDate = TRUE
+    )) |>
+    addLegend(
+  position = "bottomright",
+  pal      = storm_color,
+  values   = storm_time$EVENT_TYPE2,
+  title    = "Storm type",
+  opacity  = 1
   ) |>
   setView(lng = -96, lat = 38, zoom = 4)
 ```
