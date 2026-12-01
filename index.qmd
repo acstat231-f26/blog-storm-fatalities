@@ -232,7 +232,7 @@ leaflet() |>
     addLegend(
   position = "bottomright",
   pal      = storm_color,
-  values   = storm_time$EVENT_TYPE2,
+  values   = storm_spatial$EVENT_TYPE2,
   title    = "Storm type",
   opacity  = 1
   ) |>
