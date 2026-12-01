@@ -124,6 +124,7 @@ write_csv(damages_state, "../data/damages_state.csv")
 ```{r}
 #code for mapping fatalities
 data_geo_start <- storm_fatal_format |>
+  filter(DEATHS_DIRECT > 0 | DEATHS_INDIRECT > 0) |>
   drop_na(BEGIN_LON, BEGIN_LAT) |> #eliminate storms that don't have a starting position 
   mutate(fatality_date = as.Date(FATALITY_DATE, format = "%m/%d/%Y"), #make date clean
     deaths = n(),
@@ -164,6 +165,27 @@ write_csv(storm_time, "../data/spatial_storm.csv")
 ```{r}
 #wrangling for bar chart purposes -- max
 
+
+#taking parkers code but keeping all events
+allfatalstorms <- storm_fatal_format |>
+  filter(DEATHS_DIRECT > 0 | DEATHS_INDIRECT > 0) |>
+  mutate(fatality_date = as.Date(FATALITY_DATE, format = "%m/%d/%Y"), #make date clean
+    deaths = n(),
+    median_age = median(FATALITY_AGE, na.rm = TRUE), 
+    .by = EVENT_ID) |> #make each storm event its own row 
+  distinct(EVENT_ID, .keep_all = TRUE) |>
+  mutate(ID = str_to_lower(STATE), 
+         #add a binary variable for 48 state map later
+         country_zone = str_to_title(CZ_NAME), contiguous_us = between(BEGIN_LON, -125, -66) & between(BEGIN_LAT, 24, 50),
+         EVENT_TYPE2 = fct_collapse(EVENT_TYPE,
+                                  Floods = c("Flood", "Flash Flood"),
+                                  Winds = c("Thunderstorm Wind", "Marine Thunderstorm Wind", "Marine Strong Wind", "Marine High Wind"),
+                                  Lightning = c("Lightning", "Marine Lightning"),
+                                  Hurricane =c("Hurricane", "Hurricane (Typhoon)")))  
+
+
+
+
 #same as Marie did (line 51) but for all details
 #(selecting only a few columns so the file is small enough)
 storm_details_format <- details_data |>
@@ -182,7 +204,7 @@ write_csv(storm_details_format, "../data/storm_details.csv")
 #dataset with count of each type of storm each year (using in bar charts)
 
 #for fatal events
-stormcount <- data_geo_start |>
+stormcount <- allfatalstorms |>
   select(YEAR, EVENT_TYPE) |>
   #making each combo of year/event into one string
   unite(storm, YEAR, EVENT_TYPE, sep = ",") |>
