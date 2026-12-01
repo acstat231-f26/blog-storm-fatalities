@@ -19,8 +19,9 @@ library(ggforce)
 library(scales)
 library(knitr)
 library(kableExtra)
-library(sf)
 ```
+
+#Property Damage by Storms per Year
 
 Information pertaining to the total property damage by each storm was also included in the public records. From 1950 to 2026, Louisiana had the highest property damage, mainly caused by hurricanes, followed by Alabama, Texas, and Florida with the majority of property damage due to some combination of floods, hurricanes, and tornados. (Fig. 1). This is an expected result, since all three are along the coast and therefore would be subjected to these storms, particularly hurricanes and flooding. Opposing these are the areas with the least amount of property damage caused by storms: the District of Columbia, Rhode Island, Hawaii, and Montana (Fig. 2). Once again, this is an expected result since three of the four are geographically small and therefore contain less infrastructure for a storm to impact. 
 
@@ -99,6 +100,7 @@ ggplotly(damages_state_graph_2)
 ```
 Fig 2. Total property damage resulting from each storm type from 1950 to 2026. The 28 states and territories with the lowest monetary damage are displayed.
 
+#Property Damage due to Hurricanes
 
 The majority of recorded storms before the 21st century were tornados. Therefore, for examining property damage by year, we examined only storms that occurred from 2000 to 2026. Of these, hurricanes, floods, and tornados resulted in the highest monetary damage (Table 1). Therefore, we chose to look at states affected by hurricanes, since these storms resulted in the most monetary damages. For hurricanes, the greatest amount of property damage was inflicted in 2005 in both Louisiana and Mississippi, corresponding to Hurricane Katrina (Fig. 3) Additionally, from 2016-2018 Florida experienced high property damage, as did Louisiana in 2020 and 2021 (Fig. 3). These are all states on the coast, and understanding the severity of damage is important for current residents or those considering moving to these areas.
 
