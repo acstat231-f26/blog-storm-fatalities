@@ -1,6 +1,6 @@
 ---
-title: "Title"
-subtitle: "Optional subtitle"
+title: "Storm Events in the United States"
+subtitle: "Frequency, fatalities, and damage from 1950 to 2026"
 author: 
 - "Marie Wheeler"
 - "Parker Smith"
@@ -19,6 +19,7 @@ options(scipen = 1, knitr.kable.NA = "")
 library(tidyverse)
 library(knitr)
 library(kableExtra)
+library(sf)
 ```
 
 # Getting started
