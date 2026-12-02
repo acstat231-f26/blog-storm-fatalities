@@ -90,6 +90,7 @@ damages_numeric <- storm_fatal_format |>
 #total property and crop damage for each state, territory, or area in the US by year
 damages <- damages_numeric |>
   filter_out(result_property == "0") |>
+  distinct(EVENT_ID, .keep_all = TRUE) |>
   group_by(EVENT_TYPE2, STATE, YEAR) |>
   summarize(
     total_property = sum(result_property, na.rm = TRUE),
@@ -104,6 +105,7 @@ write_csv(damages, "../data/damages.csv")
 #finding out the storms causing the highest damages in the 21st century
 total_damages_21 <- damages_numeric |>
   filter(YEAR >= 2000) |>
+  distinct(EVENT_ID, .keep_all = TRUE) |>
   group_by(EVENT_TYPE2) |>
   summarize(
     total_property = sum(result_property, na.rm = TRUE),
@@ -115,6 +117,7 @@ write_csv(total_damages_21, "../data/total_damages_21.csv")
 
 #calculating the total damage costs per state for each storm type
 damages_state <- damages_numeric |>
+  distinct(EVENT_ID, .keep_all = TRUE) |>
   group_by(STATE, EVENT_TYPE2) |>
   summarize(
     total_property = sum(result_property, na.rm = TRUE),
