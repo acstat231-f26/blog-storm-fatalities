@@ -344,6 +344,11 @@ storm_table
 ```
 Table 1. Top 10 storm types with the highest property damage in the United States from 2000 to 2026. 
 
+# Limitations
+
+Due to the nature of our dataset, there are some limitations to our findings. Storm events are recorded by the NCEI/NOAA, so not all storms are necessarily captured. While data collection began in 1950, mostly tornadoes were captured for the first few decades, providing an imperfect picture of the true amount and type of storms in the United States. Also, as technology improves, so does the amount of storms and accuracy of details about them that can be included. In addition, when mapping the storms, only events with coordinates could be included. This means our map is an incomplete picture of storm fatalities, because if a storm included a state name but no specific start location, it was discarded. Finally, the original data set had many storm categories, some of which we combined (such as various wind types). Others that want to complete this analysis may change these groupings, and therefore have slightly different results.
+
+
 # Conclusion
 ```{r}
 include_graphics("data/stopgiphy.gif")
