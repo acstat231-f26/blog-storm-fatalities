@@ -221,7 +221,7 @@ storm_color <- setNames(scales::hue_pal()(length(storm_type)), storm_type)
 
 
 damages_state_graph_1 <- damages_state |>
-  filter_out(total_property == "0") |>
+  filter(total_property != "0") |>
   filter(STATE %in% c("PUERTO RICO", "TEXAS", "NORTH CAROLINA",
                       "LOUISIANA", "ALABAMA", "TENNESSEE", "FLORIDA", 
                       "GEORGIA", "OKLAHOMA", "ILLINOIS", "ARKANSAS",
@@ -253,7 +253,7 @@ Fig 1. Total property damage resulting from each storm type from 1950 to 2026. T
 
 ```{r, echo = FALSE, message=FALSE, warning=FALSE}
 damages_state_graph_2 <- damages_state |>
-  filter_out(total_property == "0") |>
+  filter(total_property != "0") |>
   filter(STATE %in% c("VERMONT", "NEBRASKA", "SOUTH CAROLINA", 
                       "VIRGINIA", "ARIZONA", "SOUTH DAKOTA", 
                       "GULF OF MEXICO", "NORTH DAKOTA",
