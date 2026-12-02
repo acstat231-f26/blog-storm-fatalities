@@ -90,6 +90,7 @@ damages_numeric <- details_format |>
   mutate(modifier = case_when(
                               modifier == "M" ~ 1000000,
                               modifier == "K" ~ 1000,
+                              modifier == "B" ~ 1000000000,
                               TRUE ~ 1),
          result_property= as.numeric(value) * modifier) |>
   separate(DAMAGE_CROPS,into = c("value","modifier"),
@@ -97,6 +98,7 @@ damages_numeric <- details_format |>
   mutate(modifier = case_when(
                               modifier == "M" ~ 1000000,
                               modifier == "K" ~ 1000,
+                              modifier == "B" ~ 1000000000,
                               TRUE ~ 1),
          result_crops= as.numeric(value) * modifier)
 
