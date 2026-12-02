@@ -138,7 +138,6 @@ write_csv(damages_state, "../data/damages_state.csv")
 ```{r}
 #code for mapping fatalities
 data_geo_start <- storm_fatal_format |>
-  filter(DEATHS_DIRECT > 0 | DEATHS_INDIRECT > 0) |>
   mutate(BEGIN_LON = ifelse(EVENT_ID==5475622, -89, BEGIN_LON), #add Katrina
          BEGIN_LAT = ifelse(EVENT_ID==5475622, 28, BEGIN_LAT)) |>
    mutate(BEGIN_LON = ifelse(EVENT_ID==1210858, -112, BEGIN_LON), #add Phoenix heatwave
@@ -185,7 +184,6 @@ write_csv(storm_time, "../data/spatial_storm.csv")
 
 #taking parker's code but keeping all events
 allfatalstorms <- storm_fatal_format |>
-  filter(DEATHS_DIRECT > 0 | DEATHS_INDIRECT > 0) |>
     mutate(fatal_date = dmy_hms(BEGIN_DATE_TIME), 
          fatal_date = if_else(year(fatal_date) > 2026, 
                               fatal_date - years(100), fatal_date), #make date clean
