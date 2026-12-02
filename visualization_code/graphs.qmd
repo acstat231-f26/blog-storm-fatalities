@@ -23,7 +23,7 @@ library(kableExtra)
 
 #Property Damage by Storms per Year
 
-Information pertaining to the total property damage by each storm was also included in the public records. From 1950 to 2026, Louisiana had the highest property damage, mainly caused by hurricanes, followed by Alabama, Texas, and Florida with the majority of property damage due to some combination of floods, hurricanes, and tornados. (Fig. 1). This is an expected result, since all three are along the coast and therefore would be subjected to these storms, particularly hurricanes and flooding. Opposing these are the areas with the least amount of property damage caused by storms: the District of Columbia, Rhode Island, Hawaii, and Montana (Fig. 2). Once again, this is an expected result since three of the four are geographically small and therefore contain less infrastructure for a storm to impact. 
+Information pertaining to the total property damage by each storm was also included in the public records. From 1950 to 2026, Louisiana had the highest property damage, mainly caused by hurricanes, followed by Alabama, Texas, and Florida with the majority of property damage due to some combination of floods, hurricanes, and tornados. (Fig. 1). This is an expected result, since all three are along the coast and therefore would be subjected to these storms, particularly hurricanes and flooding. Opposing these are the areas with the least amount of property damage caused by storms: the District of Columbia, Rhode Island, Hawaii, and Montana (Fig. 2). Once again, this is an expected result since three of the four are geographically small and therefore contain less infrastructure for a storm to impact.
 
 ```{r, echo = FALSE, message=FALSE, warning=FALSE}
 #total property damage per state, showing which storms are causing this
@@ -56,21 +56,27 @@ damages_state_graph_1 <- damages_state |>
                       "IOWA", "PENNSYLVANIA", "WASHINGTON", 
                       "GUAM", "NEW YORK", "COLORADO", 
                       "WEST VIRGINIA", "KENTUCKY")) |>
-  ggplot(aes(x = STATE, y = total_property, fill = EVENT_TYPE2)) +
+  rename(Damages = total_property,
+         State = STATE,
+         Storm = EVENT_TYPE2) |>
+  ggplot(aes(x = State, y = Damages, fill = Storm)) +
   geom_col(position = "stack") +
   scale_fill_manual(values = storm_color) +
   theme_bw() +
   theme(axis.text.x = element_text(angle = 45), 
         plot.title = element_text(hjust = 0.5)) +
+  #changes scale labeling so billions are shown
+  scale_y_continuous(labels = label_number(prefix = "$", scale_cut = cut_short_scale())) +
   labs(
     title = "More Damaged States",
     x = "State",
-    y = "Total Property Damage",
+    y = "Total Property Damage (Dollars)",
     fill = "Storm Type"
   )
 ggplotly(damages_state_graph_1)
 
 ```
+
 Fig 1. Total property damage resulting from each storm type from 1950 to 2026. The 26 states and territories with the highest monetary damage are displayed.
 
 ```{r, echo = FALSE, message=FALSE, warning=FALSE}
@@ -84,12 +90,17 @@ damages_state_graph_2 <- damages_state |>
                       "HAWAII", "RHODE ISLAND", "DISTRICT OF COLUMBIA",
                       "MASSACHUSETTS", "INDIANA", "MINNESOTA", "MICHIGAN",
                       "MARYLAND", "UTAH", "WISCONSIN", "DELAWARE")) |>
-  ggplot(aes(x = STATE, y = total_property, fill = EVENT_TYPE2)) +
+  rename(Damages = total_property,
+         State = STATE,
+         Storm = EVENT_TYPE2) |>
+  ggplot(aes(x = State, y = Damages, fill = Storm)) +
   geom_col(position = "stack") +
   scale_fill_manual(values = storm_color) +
   theme_bw() +
   theme(axis.text.x = element_text(angle = 45),
         plot.title = element_text(hjust = 0.5)) +
+  #changes scale labeling so billions are shown
+  scale_y_continuous(labels = label_number(prefix = "$", scale_cut = cut_short_scale())) +
   labs(
     title = "Less Damaged States",
     x = "State",
@@ -98,6 +109,7 @@ damages_state_graph_2 <- damages_state |>
   )
 ggplotly(damages_state_graph_2)
 ```
+
 Fig 2. Total property damage resulting from each storm type from 1950 to 2026. The 28 states and territories with the lowest monetary damage are displayed.
 
 #Property Damage due to Hurricanes
@@ -187,6 +199,8 @@ hurricane_graph <- damages |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
   geom_point() +
   #scale_fill_manual(values = state_colors) +
+  #changes scale labeling so billions are shown
+  scale_y_continuous(labels = label_number(prefix = "$", scale_cut = cut_short_scale())) +
   labs(
     x = "Year",
     y = "Total Cost of Property Damage",
@@ -198,15 +212,21 @@ hurricane_graph <- damages |>
 ggplotly(hurricane_graph)
 
 ```
-Fig 3. Property damage due to hurricanes each year in the 21st century by state and territory.
 
+Fig 3. Property damage due to hurricanes each year in the 21st century by state and territory.
 
 ```{r, echo = FALSE, message=FALSE, warning=FALSE}
 #table for storm damage
 
 total_damages_21 <- read_csv("../data/total_damages_21.csv")
 
-storm_table <- total_damages_21 |>
+total_damages <- total_damages_21 |> mutate(
+    format_property = label_number(prefix = "$", scale_cut = 
+                                     cut_short_scale())
+    (total_property)
+  )
+
+storm_table <- total_damages |>
   rename(Storm = EVENT_TYPE2,
          Damage = total_property) |>
   select(Storm, Damage) |>
@@ -217,4 +237,5 @@ storm_table <- total_damages_21 |>
 storm_table
 
 ```
-Table 1. Top 10 storm types with the highest property damage in the United States from 2000 to 2026. 
+
+Table 1. Top 10 storm types with the highest property damage in the United States from 2000 to 2026.
