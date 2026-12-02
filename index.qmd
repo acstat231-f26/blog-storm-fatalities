@@ -234,7 +234,7 @@ damages_state_graph_1 <- damages_state |>
                       "GUAM", "NEW YORK", "COLORADO", 
                       "WEST VIRGINIA", "KENTUCKY")) |>
   ggplot(aes(x = STATE, y = total_property, fill = EVENT_TYPE2,
-             text = paste("State:", STATE, "Damages:", format_property, 
+             text = paste("State:", STATE, "Damages: $", format_property, 
                           "Storm:", EVENT_TYPE2))) +
   geom_col(position = "stack") +
   scale_fill_manual(values = storm_color) +
@@ -242,7 +242,7 @@ damages_state_graph_1 <- damages_state |>
   theme(axis.text.x = element_text(angle = 45), 
         plot.title = element_text(hjust = 0.5)) +
   #changes scale labeling so billions are shown
-  scale_y_continuous(labels = label_number(prefix = "$", scale_cut = cut_short_scale())) +
+  scale_y_continuous(labels = label_number(scale_cut = cut_short_scale())) +
   labs(
     title = "More Damaged States",
     x = "State",
@@ -266,7 +266,7 @@ damages_state_graph_2 <- damages_state |>
                       "MASSACHUSETTS", "INDIANA", "MINNESOTA", "MICHIGAN",
                       "MARYLAND", "UTAH", "WISCONSIN", "DELAWARE")) |>
   ggplot(aes(x = STATE, y = total_property, fill = EVENT_TYPE2,
-             text = paste("State:", STATE, "Damages:", format_property, 
+             text = paste("State:", STATE, "Damages: $", format_property, 
                           "Storm:", EVENT_TYPE2))) +
   geom_col(position = "stack") +
   scale_fill_manual(values = storm_color) +
@@ -274,11 +274,11 @@ damages_state_graph_2 <- damages_state |>
   theme(axis.text.x = element_text(angle = 45),
         plot.title = element_text(hjust = 0.5)) +
   #changes scale labeling so billions are shown
-  scale_y_continuous(labels = label_number(prefix = "$", scale_cut = cut_short_scale())) +
+  scale_y_continuous(labels = label_number(scale_cut = cut_short_scale())) +
   labs(
     title = "Less Damaged States",
     x = "State",
-    y = "Total Property Damage",
+    y = "Total Property Damage (Dollars)",
     fill = "Storm Type"
   )
 ggplotly(damages_state_graph_2, tooltip = "text")
@@ -303,15 +303,15 @@ state_colors <- setNames(scales::hue_pal()(length(states)), states)
 hurricane_graph <- damages |>
   filter(EVENT_TYPE2 =="Hurricane", YEAR >= 2000) |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE,
-             text = paste("State:", STATE, "Damages:", format_property, 
+             text = paste("State:", STATE, "Damages: $", format_property, 
                           "Year:", YEAR))) +
   geom_point() +
   #scale_fill_manual(values = state_colors) +
   #changes scale labeling so billions are shown
-  scale_y_continuous(labels = label_number(prefix = "$", scale_cut = cut_short_scale())) +
+  scale_y_continuous(labels = label_number(scale_cut = cut_short_scale())) +
   labs(
     x = "Year",
-    y = "Total Cost of Property Damage",
+    y = "Total Cost of Property Damage (Dollars)",
     title = "Property Damage Caused by Hurricanes"
   ) +
   theme_bw() +
