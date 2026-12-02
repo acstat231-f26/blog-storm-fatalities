@@ -45,7 +45,13 @@ library(knitr)
 include_graphics("data/little-rain-tornado-rainstorm.gif")
 ```
 
-With its geographic variety, the United States experiences various storms throughout a single year. These range from hurricanes and flooding to tornadoes and blizzards. Therefore, a public storm database [@noaastormdata] exists that contains information on each storm, starting in 1950 and is still updated in the present. Various csv files exist for each year, containing information on the storm type, fatalities, locations, and other details such as property damage. Homeowners, farmers, and residents in the United States would find this data valuable for determining the best states to move to, along with how to consider protecting their property and families. Below, we provide visualizations that allow for easy access to this information by displaying storm fatalities, where these storms occur over time, and the property damage caused by them.
+With its geographic variety, the United States experiences various storms throughout a single year. These range from hurricanes and flooding to tornadoes and blizzards. Therefore, a public storm database [@noaastormdata] exists that contains information on each storm, which began in 1950 and is still updated in the present. Several spreadsheet files exist for each year, containing information like storm type, fatalities, locations, and other details such as property damage. Homeowners, farmers, and residents in the United States may find this data valuable for determining the best states to move to, along with how to consider protecting their property and families. Considering this, we hoped to examine a few questions: 
+
+* How do storm types vary by location and year across the United States?  
+* Which types of weather events cause the most destruction in terms of fatalities and damage?  
+* Has the severity of these events changed over time? 
+
+Below, we provide visualizations that allow for analysis and easy access to this information by displaying storm fatalities, where these storms occur over time, and the property damage caused by them.
 
 
 # Storm Events Overview
