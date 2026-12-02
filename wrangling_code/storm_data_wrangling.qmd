@@ -46,7 +46,7 @@ storm_fatal_data <- left_join(fatal_data, details_data, join_by(EVENT_ID))
 
 
 ```{r}
-#this code chunk has wrangling for property damage visualizations
+#this code chunk has wrangling for property damage visualizations - Marie
 
 #shortening dataset columns and merging certain storm types
 storm_fatal_format <- storm_fatal_data |>
@@ -67,6 +67,8 @@ storm_fatal_format <- storm_fatal_data |>
 
 
 ```{r}
+#Marie
+
 #converting K and M to numbers, used resource: https://stackoverflow.com/questions/61987917/how-do-i-replace-k-and-m-with-thousands-and-millions
 damages_numeric <- storm_fatal_format |>
  separate(DAMAGE_PROPERTY,into = c("value","modifier"),
@@ -92,7 +94,10 @@ damages <- damages_numeric |>
   summarize(
     total_property = sum(result_property, na.rm = TRUE),
     total_crops = sum(result_crops, na.rm = TRUE)
-  ) 
+  ) |>
+  mutate(
+    format_property = label_number(scale_cut = cut_short_scale())
+    (total_property))
 
 write_csv(damages, "../data/damages.csv")
 
@@ -114,7 +119,10 @@ damages_state <- damages_numeric |>
   summarize(
     total_property = sum(result_property, na.rm = TRUE),
     total_crops = sum(result_crops, na.rm = TRUE)
-  )
+  )|>
+  mutate(
+    format_property = label_number(scale_cut = cut_short_scale())
+    (total_property))
 
 write_csv(damages_state, "../data/damages_state.csv")
 
