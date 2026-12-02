@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="dcterms.date" content="2026-12-01">
+<meta name="dcterms.date" content="2026-12-02">
 
 <title>The Data – Storm Events</title>
 <style>
@@ -303,7 +303,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link active" href="./another-page.html" aria-current="page"> 
+    <a class="nav-link active" href="./another-page.html" aria-current="page"> <i class="bi bi-clipboard2-data" role="img">
+</i> 
 <span class="menu-text">The Data</span></a>
   </li>  
 </ul>
@@ -323,7 +324,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#additional-information-about-our-scraping-wrangling-process." id="toc-additional-information-about-our-scraping-wrangling-process." class="nav-link active" data-scroll-target="#additional-information-about-our-scraping-wrangling-process.">Additional information about our scraping &amp; wrangling process.</a></li>
+  <li><a href="#additional-information-about-our-scraping-wrangling-process" id="toc-additional-information-about-our-scraping-wrangling-process" class="nav-link active" data-scroll-target="#additional-information-about-our-scraping-wrangling-process">Additional information about our scraping &amp; wrangling process</a></li>
   <li><a href="#scraping-wrangling" id="toc-scraping-wrangling" class="nav-link" data-scroll-target="#scraping-wrangling">Scraping &amp; Wrangling</a></li>
   </ul>
 </nav>
@@ -345,7 +346,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Last updated</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">December 1, 2026</p>
+      <p class="date">December 2, 2026</p>
     </div>
   </div>
   
@@ -357,9 +358,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<section id="additional-information-about-our-scraping-wrangling-process." class="level3">
-<h3 class="anchored" data-anchor-id="additional-information-about-our-scraping-wrangling-process.">Additional information about our scraping &amp; wrangling process.</h3>
-<p><br> Thanks to the NCEI (National Centers for Environmental Information), part of the NOAA (National Oceanic and Atmospheric Administration), massive sets of data on storm events, climatology, and even <em>paleo</em>climatology are publicly accessible online, dating back to the 1950s in the case of storm events. This storm database that we chose to focus on exists as an online webpage of hundreds of spreadsheet download links: a separate “details”, “locations”, and “fatalities” file for each and every year since 1950. “Details” contains general information about each event — location, time, event type, et cetera. “Fatalities” files list events that resulted in deaths, as well as information about the victim and cause of death. Because we wanted to look into the impact of storms, including their fatalities, we wanted to scrape all of the “details” and “fatalities” files, and left the “locations” because “details” already included the longitue and latitude coordinates we needed for our work.</p>
+<section id="additional-information-about-our-scraping-wrangling-process" class="level3">
+<h3 class="anchored" data-anchor-id="additional-information-about-our-scraping-wrangling-process">Additional information about our scraping &amp; wrangling process</h3>
+<p><br> Thanks to the NCEI (National Centers for Environmental Information), part of the NOAA, massive sets of data on storm events, climatology, and even <em>paleo</em>climatology are publicly accessible online, dating back to the 1950s in the case of storm events.</p>
+<p>This storm database exists as an online webpage of hundreds of spreadsheet download links: a separate “details”, “locations”, and “fatalities” file for each and every year since 1950. “Details” contains general information about each event — location, time, event type, et cetera. “Fatalities” files list events that resulted in deaths, as well as information about the victim and cause of death. Because we wanted to look into the impact of storms, including their fatalities, we wanted to scrape all of the “details” and “fatalities” files, and left the “locations” because “details” already included the longitue and latitude coordinates we needed for our work.</p>
 <div class="cell">
 <div class="cell-output-display">
 <div>
