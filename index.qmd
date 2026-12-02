@@ -346,7 +346,9 @@ Table 1. Top 10 storm types with the highest property damage in the United State
 
 # Limitations
 
-Due to the nature of our dataset, there are some limitations to our findings. Storm events are recorded by the NCEI/NOAA, so not all storms are necessarily captured. While data collection began in 1950, mostly tornadoes were captured for the first few decades, providing an imperfect picture of the true amount and type of storms in the United States. Also, as technology improves, so does the amount of storms and accuracy of details about them that can be included. In addition, when mapping the storms, only events with coordinates could be included. This means our map is an incomplete picture of storm fatalities, because if a storm included a state name but no specific start location, it was discarded. Finally, the original data set had many storm categories, some of which we combined (such as various wind types). Others that want to complete this analysis may change these groupings, and therefore have slightly different results.
+Though this dataset is a great public resource, there are still factors that limited our analysis. For example, as was already touched on in the map section, we were unable to display any weather events that did not have a coordinate location assigned to them. This resulted in our map of storms not representing major types of disasters, like hurricanes, wildfires, or heat waves. Though we attempted to combat this by manually adding two high-fatality events (Hurricane Katrina and the 2023 Arizona heatwave), in an extended study of fatal storms and weather events we would hope to include all categories. This could be accomplished by bringing in other datasets, with more complete location data for every type of event, which we could then combine with our data frame.
+
+In addition, we are of course limited by the fact that the data only represents weather events that the NOAA was able to record. The coverage pre-1996 is comparatively very barebones, as they were primarily focused on tracking tornadoes, making it difficult to come to conclusive findings about the entire timespan.
 
 
 # Conclusion
