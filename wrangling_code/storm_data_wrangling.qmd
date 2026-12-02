@@ -63,6 +63,20 @@ storm_fatal_format <- storm_fatal_data |>
                                   Winter = c("Winter Weather", "Winter Storm"),
                                   Lightning = c("Lightning", "Marine Lightning"),
                                   Hurricane = c("Hurricane", "Hurricane (Typhoon)")))
+
+details_format <- details_data |>
+   mutate(
+     EVENT_TYPE2 = fct_collapse(EVENT_TYPE,
+                                  Floods = c("Flood", "Flash Flood", "Coastal Flood"),
+                                  Cold = c("Cold/Wind Chill", "Extreme Cold/Wind Chill",
+                                           "Freezing Fog"),
+                                  Heat = c("Heat", "Excessive Heat"),
+                                  Winds = c("Thunderstorm Wind", "Marine Thunderstorm Wind", 
+                                            "Marine Strong Wind", "Marine High Wind", 
+                                            "High Wind", "Strong Wind"),
+                                  Winter = c("Winter Weather", "Winter Storm"),
+                                  Lightning = c("Lightning", "Marine Lightning"),
+                                  Hurricane = c("Hurricane", "Hurricane (Typhoon)")))
 ```
 
 
@@ -70,7 +84,7 @@ storm_fatal_format <- storm_fatal_data |>
 #Marie
 
 #converting K and M to numbers, used resource: https://stackoverflow.com/questions/61987917/how-do-i-replace-k-and-m-with-thousands-and-millions
-damages_numeric <- storm_fatal_format |>
+damages_numeric <- details_format |>
  separate(DAMAGE_PROPERTY,into = c("value","modifier"),
            sep = "(?<=[\\d])(?=[^\\d.])") |>
   mutate(modifier = case_when(
@@ -90,7 +104,7 @@ damages_numeric <- storm_fatal_format |>
 #total property and crop damage for each state, territory, or area in the US by year
 damages <- damages_numeric |>
   filter_out(result_property == "0") |>
-  distinct(EVENT_ID, .keep_all = TRUE) |>
+  #distinct(EVENT_ID, .keep_all = TRUE) |>
   group_by(EVENT_TYPE2, STATE, YEAR) |>
   summarize(
     total_property = sum(result_property, na.rm = TRUE),
@@ -105,7 +119,7 @@ write_csv(damages, "../data/damages.csv")
 #finding out the storms causing the highest damages in the 21st century
 total_damages_21 <- damages_numeric |>
   filter(YEAR >= 2000) |>
-  distinct(EVENT_ID, .keep_all = TRUE) |>
+  #distinct(EVENT_ID, .keep_all = TRUE) |>
   group_by(EVENT_TYPE2) |>
   summarize(
     total_property = sum(result_property, na.rm = TRUE),
@@ -117,7 +131,7 @@ write_csv(total_damages_21, "../data/total_damages_21.csv")
 
 #calculating the total damage costs per state for each storm type
 damages_state <- damages_numeric |>
-  distinct(EVENT_ID, .keep_all = TRUE) |>
+  #distinct(EVENT_ID, .keep_all = TRUE) |>
   group_by(STATE, EVENT_TYPE2) |>
   summarize(
     total_property = sum(result_property, na.rm = TRUE),
