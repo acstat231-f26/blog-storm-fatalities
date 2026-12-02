@@ -13,6 +13,7 @@ website:
         icon: house # Get icon names: https://icons.getbootstrap.com/?q=home
       # Add or remove additional pages below in desired order of appearance
       - href: another-page.qmd
+        icon: clipboard2-data
       # href: yet-another-page.qmd
       # text: "Yet another page with a custom label and icon"
       # icon: arrow-through-heart-fill
