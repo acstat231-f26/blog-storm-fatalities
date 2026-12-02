@@ -117,7 +117,10 @@ damages_state <- damages_numeric |>
   summarize(
     total_property = sum(result_property, na.rm = TRUE),
     total_crops = sum(result_crops, na.rm = TRUE)
-  )
+  )|>
+  mutate(
+    format_property = label_number(scale_cut = cut_short_scale())
+    (total_property))
 
 write_csv(damages_state, "../data/damages_state.csv")
 
