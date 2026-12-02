@@ -154,11 +154,14 @@ Despite hurricanes being very significant weather events, the *number* of hurric
 
 </details>
 
-Why do we have this odd shape in our top two graphs? We have to remember that this is just the data that the NCEI/NOAA has for these years, not the actual total storms that occurred. Along with the information about storms in the United States, this figure tells the story of how storm data collection progressed. As technology for collecting and recording weather events improved and the NOAA's operations expanded, more storms of more types would be captured. This is why we see very few storms from 1950-1990, and a spike around 1996. This twenty-year period from 1996-2026 seems to be the most robust, containing the full variety of events, compared to the several decades at the beginning of the timeline where tornadoes were the only weather event recorded. Looking at the lower graph, we can even notice that for the first five years, there are an oddly high proportion of fatal storms (well, just fatal tornadoes) --- nearly 5%, much higher than the typical proportion of just under 1% that we see in the modern era since 1996. Because technology and resources were limited, the NCEI may have more often recorded significant/fatal events at first, as those would be most salient, perhaps relying on individual accounts. This anomaly quickly drops off and evens out after just a few years. 
+Why do we have this odd shape in our top two graphs? We have to remember that this is just the data that the NCEI/NOAA has for these years, not the actual total storms that occurred. Along with the information about storms in the United States, this figure tells the story of how storm data collection progressed. As technology for collecting and recording weather events improved and the NOAA's operations expanded, more storms of more types would be captured. This is why we see very few storms from 1950-1990, and a spike around 1996. This twenty-year period from 1996-2026 seems to be the most robust, containing the full variety of events, compared to the several decades at the beginning of the timeline where tornadoes were the only weather event recorded. 
+
+Looking at the lower graph, we can even notice that for the first five years, there are an oddly high proportion of fatal storms (well, just fatal tornadoes) --- nearly 5%, much higher than the typical proportion of just under 1% that we see in the modern era since 1996. Because technology and resources were limited, the NCEI may have more often recorded significant/fatal events at first, as those would be most salient, perhaps relying on individual accounts. This anomaly quickly drops off and evens out after just a few years. 
 
 # Spatial Storm Map
 
 For fatal weather events that had given origin points in the NOAA data set, we created a spatial map to visualize their geographic patterns from 1950-2025. The map is interactive, so the user can zoom and click on individual storms for more information. Three very deadly storms, as indicated by their large radius, are hurricane Katrina, a tornado in Jasper, Misouri, and the heat wave episode in Phoenix during COVID. Katrina is by far the deadliest storm in the data set. Using the slider, one can see the decreasing prevalence of fatal tornadoes. As Washington Post headline in 2024 [@tornadoes] read, "Tornadoes tore across the country. Why weren’t they deadlier?" The answer, the author argues is improved monitoring technology and "sheer luck" that most tornadoes hit during daylight hours. The map also allows one to see that most fatalities occur in the south.  
+
 It should be noted that due to the constraint that NOAA had to provide a location coordinate for the event to be plotted on the map, some deadly storms and storm types are not plotted below. For example, Katrina was not the only deadly hurricane. We manually put in Katrina's location data, so we could see it compared to other deadly storms. Still, this visualization allows one to see spatially and temporally fatal storms in the US.     
 
 ```{r, echo: false, message=FALSE}
@@ -343,6 +346,12 @@ storm_table
 
 ```
 Table 1. Top 10 storm types with the highest property damage in the United States from 2000 to 2026. 
+
+# Limitations 
+
+Though this dataset is a great public resource, there are still factors that limited our analysis. For example, as was already touched on in the map section, we were unable to display any weather events that did not have a coordinate location assigned to them. This resulted in our map of storms not representing major disasters, like hurricanes, wildfires, or heat waves. Though we attempted to combat this by manually adding two high-fatality events (Hurricane Katrina and the 2023 Arizona heatwave), in an extended study of fatal storms & weather events we would hope to include all categories. This could be accomplished by bringing in other datasets, with more complete location data for every type of event, which we could then combine with our data frame. 
+
+Additionally, we are of course limited by the fact that the data only represents weather events that the NOAA was able to record. The coverage pre-1996 is comparatively very barebones, as they were primarily focused on tracking tornadoes, making it difficult to come to any conclusive findings about the entire timespan. 
 
 # Conclusion
 ```{r}
