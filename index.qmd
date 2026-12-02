@@ -215,7 +215,7 @@ storm_color <- setNames(scales::hue_pal()(length(storm_type)), storm_type)
 
 
 damages_state_graph_1 <- damages_state |>
-  filter(total_property != "0") |>
+  filter_out(total_property == "0") |>
   filter(STATE %in% c("PUERTO RICO", "TEXAS", "NORTH CAROLINA",
                       "LOUISIANA", "ALABAMA", "TENNESSEE", "FLORIDA", 
                       "GEORGIA", "OKLAHOMA", "ILLINOIS", "ARKANSAS",
@@ -224,26 +224,30 @@ damages_state_graph_1 <- damages_state |>
                       "IOWA", "PENNSYLVANIA", "WASHINGTON", 
                       "GUAM", "NEW YORK", "COLORADO", 
                       "WEST VIRGINIA", "KENTUCKY")) |>
-  ggplot(aes(x = STATE, y = total_property, fill = EVENT_TYPE2)) +
+  ggplot(aes(x = STATE, y = total_property, fill = EVENT_TYPE2,
+             text = paste("State:", STATE, "Damages:", format_property, 
+                          "Storm:", EVENT_TYPE2))) +
   geom_col(position = "stack") +
   scale_fill_manual(values = storm_color) +
   theme_bw() +
   theme(axis.text.x = element_text(angle = 45), 
         plot.title = element_text(hjust = 0.5)) +
+  #changes scale labeling so billions are shown
+  scale_y_continuous(labels = label_number(prefix = "$", scale_cut = cut_short_scale())) +
   labs(
     title = "More Damaged States",
     x = "State",
-    y = "Total Property Damage",
+    y = "Total Property Damage (Dollars)",
     fill = "Storm Type"
   )
-ggplotly(damages_state_graph_1)
+ggplotly(damages_state_graph_1, tooltip = "text")
 
 ```
 Fig 1. Total property damage resulting from each storm type from 1950 to 2026. The 26 states and territories with the highest monetary damage are displayed.
 
 ```{r, echo = FALSE, message=FALSE, warning=FALSE}
 damages_state_graph_2 <- damages_state |>
-  filter(total_property != "0") |>
+  filter_out(total_property == "0") |>
   filter(STATE %in% c("VERMONT", "NEBRASKA", "SOUTH CAROLINA", 
                       "VIRGINIA", "ARIZONA", "SOUTH DAKOTA", 
                       "GULF OF MEXICO", "NORTH DAKOTA",
@@ -252,19 +256,23 @@ damages_state_graph_2 <- damages_state |>
                       "HAWAII", "RHODE ISLAND", "DISTRICT OF COLUMBIA",
                       "MASSACHUSETTS", "INDIANA", "MINNESOTA", "MICHIGAN",
                       "MARYLAND", "UTAH", "WISCONSIN", "DELAWARE")) |>
-  ggplot(aes(x = STATE, y = total_property, fill = EVENT_TYPE2)) +
+  ggplot(aes(x = STATE, y = total_property, fill = EVENT_TYPE2,
+             text = paste("State:", STATE, "Damages:", format_property, 
+                          "Storm:", EVENT_TYPE2))) +
   geom_col(position = "stack") +
   scale_fill_manual(values = storm_color) +
   theme_bw() +
   theme(axis.text.x = element_text(angle = 45),
         plot.title = element_text(hjust = 0.5)) +
+  #changes scale labeling so billions are shown
+  scale_y_continuous(labels = label_number(prefix = "$", scale_cut = cut_short_scale())) +
   labs(
     title = "Less Damaged States",
     x = "State",
     y = "Total Property Damage",
     fill = "Storm Type"
   )
-ggplotly(damages_state_graph_2)
+ggplotly(damages_state_graph_2, tooltip = "text")
 ```
 Fig 2. Total property damage resulting from each storm type from 1950 to 2026. The 28 states and territories with the lowest monetary damage are displayed.
 
@@ -285,9 +293,13 @@ state_colors <- setNames(scales::hue_pal()(length(states)), states)
 
 hurricane_graph <- damages |>
   filter(EVENT_TYPE2 =="Hurricane", YEAR >= 2000) |>
-  ggplot(aes(x = YEAR, y = total_property, color = STATE)) +
+  ggplot(aes(x = YEAR, y = total_property, color = STATE,
+             text = paste("State:", STATE, "Damages:", format_property, 
+                          "Year:", YEAR))) +
   geom_point() +
   #scale_fill_manual(values = state_colors) +
+  #changes scale labeling so billions are shown
+  scale_y_continuous(labels = label_number(prefix = "$", scale_cut = cut_short_scale())) +
   labs(
     x = "Year",
     y = "Total Cost of Property Damage",
@@ -296,7 +308,7 @@ hurricane_graph <- damages |>
   theme_bw() +
   theme(plot.title = element_text(hjust = 0.5))
 
-ggplotly(hurricane_graph)
+ggplotly(hurricane_graph, tooltip = "text")
 
 ```
 Fig 3. Property damage due to hurricanes each year in the 21st century by state and territory.
