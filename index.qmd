@@ -198,7 +198,9 @@ leaflet() |>
   setView(lng = -96, lat = 38, zoom = 4)
 ```
 
-# Fatal Storms
+# Fatal Storms Table
+
+In the table below, we show fatalities by storm type. This table tells a more complete story than the spatial map above because a recorded beginning location is not necessary. The most fatal storm types are heat-based (Heat & Extreme Heat). Tornadoes and storm flood related weather events (Flash flood, Hurricane, Flood) also make the top-10 deadly storm events. These findings are particularly concerning given climate change, because weather extremes are only expected to get more extreme, so heat and winter weather may become more deadly.
 
 ```{r}
 fatal_storm <- read_csv("data/allfatalstorms.csv") #parker
