@@ -226,10 +226,10 @@ damages_state_graph_1 <- damages_state |>
                       "LOUISIANA", "ALABAMA", "TENNESSEE", "FLORIDA", 
                       "GEORGIA", "OKLAHOMA", "ILLINOIS", "ARKANSAS",
                       "MISSISSIPPI", "KANSAS", "MISSOURI", "CALIFORNIA",
-                      "NEW MEXICO", "NEW JERSEY", "OHIO",
-                      "IOWA", "PENNSYLVANIA", "WASHINGTON", 
+                      "NEW JERSEY", "OHIO", "IOWA", "PENNSYLVANIA", 
                       "GUAM", "NEW YORK", "COLORADO", 
-                      "WEST VIRGINIA", "KENTUCKY")) |>
+                      "WEST VIRGINIA", "HAWAII",
+                      "MICHIGAN", "MINNESOTA", "NORTH DAKOTA")) |>
   ggplot(aes(x = STATE, y = total_property, fill = EVENT_TYPE2,
              text = paste("State:", STATE, "Damages: $", format_property, 
                           "Storm:", EVENT_TYPE2))) +
@@ -249,19 +249,20 @@ damages_state_graph_1 <- damages_state |>
 ggplotly(damages_state_graph_1, tooltip = "text")
 
 ```
-Fig 1. Total property damage resulting from each storm type from 1950 to 2026. The 26 states and territories with the highest monetary damage are displayed.
+Fig 1. Total property damage resulting from each storm type from 1950 to 2026. The 27 states and territories with the highest monetary damage are displayed.
 
 ```{r, echo = FALSE, message=FALSE, warning=FALSE}
 damages_state_graph_2 <- damages_state |>
   filter(total_property != "0") |>
   filter(STATE %in% c("VERMONT", "NEBRASKA", "SOUTH CAROLINA", 
                       "VIRGINIA", "ARIZONA", "SOUTH DAKOTA", 
-                      "GULF OF MEXICO", "NORTH DAKOTA",
+                      "GULF OF MEXICO", "WASHINGTON",
                       "OREGON", "ALASKA", "MAINE", "NEVADA", "WYOMING",
                       "NEW HAMPSHIRE", "CONNETICUT", "IDAHO", "MONTANA",
-                      "HAWAII", "RHODE ISLAND", "DISTRICT OF COLUMBIA",
-                      "MASSACHUSETTS", "INDIANA", "MINNESOTA", "MICHIGAN",
-                      "MARYLAND", "UTAH", "WISCONSIN", "DELAWARE")) |>
+                      "RHODE ISLAND", "DISTRICT OF COLUMBIA",
+                      "MASSACHUSETTS", "INDIANA", "KENTUCKY",
+                      "MARYLAND", "UTAH", "WISCONSIN", "DELAWARE",
+                      "NEW MEXICO")) |>
   ggplot(aes(x = STATE, y = total_property, fill = EVENT_TYPE2,
              text = paste("State:", STATE, "Damages: $", format_property, 
                           "Storm:", EVENT_TYPE2))) +
@@ -280,7 +281,7 @@ damages_state_graph_2 <- damages_state |>
   )
 ggplotly(damages_state_graph_2, tooltip = "text")
 ```
-Fig 2. Total property damage resulting from each storm type from 1950 to 2026. The 28 states and territories with the lowest monetary damage are displayed.
+Fig 2. Total property damage resulting from each storm type from 1950 to 2026. The 27 states and territories with the lowest monetary damage are displayed.
 
 # Property Damage due to Hurricanes
 
