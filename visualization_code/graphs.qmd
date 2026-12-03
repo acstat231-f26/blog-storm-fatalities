@@ -30,7 +30,7 @@ Information pertaining to the total property damage by each storm was also inclu
 ```{r, echo = FALSE, message=FALSE, warning=FALSE}
 #total property damage per state, showing which storms are causing this
 
-damages_state <- read_csv("data/damages_state.csv")
+damages_state <- read_csv("../data/damages_state.csv")
 
 #determining states with highest property damage
 #use this information to split up the states and areas into two graphs
@@ -47,7 +47,7 @@ order_state_damage <- damages_state |>
 storm_type <- sort(unique(damages_state$EVENT_TYPE2))
 storm_color <- setNames(scales::hue_pal()(length(storm_type)), storm_type)
 
-
+#bar chart of highest damaged states
 damages_state_graph_1 <- damages_state |>
   filter(total_property != "0") |>
   filter(STATE %in% c("PUERTO RICO", "TEXAS", "NORTH CAROLINA",
@@ -81,6 +81,7 @@ ggplotly(damages_state_graph_1, tooltip = "text")
 Fig 1. Total property damage resulting from each storm type from 1950 to 2026. The 26 states and territories with the highest monetary damage are displayed.
 
 ```{r, echo = FALSE, message=FALSE, warning=FALSE}
+#bar chart of least damaged states
 damages_state_graph_2 <- damages_state |>
   filter(total_property != "0") |>
   filter(STATE %in% c("VERMONT", "NEBRASKA", "SOUTH CAROLINA", 
@@ -118,22 +119,17 @@ The majority of recorded storms before the 21st century were tornados. Therefore
 
 ```{r, echo = FALSE, message=FALSE, warning=FALSE}
 #damages visualizations
-#graphing for each storm type
-#added sub graphs for when there are high outliers so the lower values are more distinct
+#graphing for hurricanes
 
-damages <- read_csv("data/damages.csv")
+damages <- read_csv("../data/damages.csv")
 
-#color pallette
-states <- sort(unique(damages$STATE))
-state_colors <- setNames(scales::hue_pal()(length(states)), states)
-
+#damages per year for each state - only for hurricanes
 hurricane_graph <- damages |>
   filter(EVENT_TYPE2 =="Hurricane", YEAR >= 2000) |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE,
              text = paste("State:", STATE, "Damages: $", format_property, 
                           "Year:", YEAR))) +
   geom_point() +
-  #scale_fill_manual(values = state_colors) +
   #changes scale labeling so billions are shown
   scale_y_continuous(labels = label_number(scale_cut = cut_short_scale())) +
   labs(
@@ -153,7 +149,7 @@ Fig 3. Property damage due to hurricanes each year in the 21st century by state 
 ```{r, echo = FALSE, message=FALSE, warning=FALSE}
 #table for storm damage
 
-total_damages_21 <- read_csv("data/total_damages_21.csv")
+total_damages_21 <- read_csv("../data/total_damages_21.csv")
 
 total_damages <- total_damages_21 |> mutate(
     format_property = label_number(prefix = "$", scale_cut = 

@@ -200,6 +200,8 @@ leaflet() |>
 Information pertaining to the total property damage by each storm was also included in the public records. From 1950 to 2026, Texas had the highest property damage, followed by Louisiana and Florida, mainly caused by hurricanes, floods, and tornados. (Fig. 1). These three states also have a substantially higher property damages compared to the remaining higher-damaged states. This is an expected result, since all three are along the coast and therefore would be subjected to these storms, particularly hurricanes and flooding. Opposing these are the areas with the least amount of property damage caused by storms: the District of Columbia, Rhode Island, and Deleware (Fig. 2). Once again, this is an expected result since these are geographically small and therefore contain less infrastructure for a storm to impact. 
 
 ```{r, echo = FALSE, message=FALSE, warning=FALSE}
+#MARIE
+
 #total property damage per state, showing which storms are causing this
 
 damages_state <- read_csv("data/damages_state.csv")
@@ -219,7 +221,7 @@ order_state_damage <- damages_state |>
 storm_type <- sort(unique(damages_state$EVENT_TYPE2))
 storm_color <- setNames(scales::hue_pal()(length(storm_type)), storm_type)
 
-
+#bar chart of most damaged states
 damages_state_graph_1 <- damages_state |>
   filter(total_property != "0") |>
   filter(STATE %in% c("PUERTO RICO", "TEXAS", "NORTH CAROLINA",
@@ -252,6 +254,9 @@ ggplotly(damages_state_graph_1, tooltip = "text")
 Fig 1. Total property damage resulting from each storm type from 1950 to 2026. The 27 states and territories with the highest monetary damage are displayed.
 
 ```{r, echo = FALSE, message=FALSE, warning=FALSE}
+#MARIE
+
+#bar chart of least damaged states
 damages_state_graph_2 <- damages_state |>
   filter(total_property != "0") |>
   filter(STATE %in% c("VERMONT", "NEBRASKA", "SOUTH CAROLINA", 
@@ -288,23 +293,19 @@ Fig 2. Total property damage resulting from each storm type from 1950 to 2026. T
 The majority of recorded storms before the 21st century were tornados. Therefore, for examining property damage by year, we examined only storms that occurred from 2000 to 2026. Of these, hurricanes, floods, and storm surges/tides resulted in the highest monetary damage (Table 1). Therefore, we chose to look at states affected by hurricanes, since these storms resulted in the most monetary damages. For hurricanes, the greatest amount of property damage was inflicted in 2005 in Louisiana, Mississippi, and Florida, corresponding to Hurricane Katrina (Fig. 3) Additionally, Florida experienced high property damage in 2004, 2018, 2022, and 2024, as did Louisiana in 2020 and 2021 (Fig. 3). Finally, Texas also experienced high property damages in 2008, 2017,and 2020. These are all states on the coast, and understanding the severity of damage is important for current residents or those considering moving to these areas.
 
 ```{r, echo = FALSE, message=FALSE, warning=FALSE}
-#damages visualizations
-#graphing for each storm type
-#added sub graphs for when there are high outliers so the lower values are more distinct
+#MARIE
+
+#graphing for hurricanes
 
 damages <- read_csv("data/damages.csv")
 
-#color pallette
-states <- sort(unique(damages$STATE))
-state_colors <- setNames(scales::hue_pal()(length(states)), states)
-
+#damages per year for each state - only for hurricanes
 hurricane_graph <- damages |>
   filter(EVENT_TYPE2 =="Hurricane", YEAR >= 2000) |>
   ggplot(aes(x = YEAR, y = total_property, color = STATE,
              text = paste("State:", STATE, "Damages: $", format_property, 
                           "Year:", YEAR))) +
   geom_point() +
-  #scale_fill_manual(values = state_colors) +
   #changes scale labeling so billions are shown
   scale_y_continuous(labels = label_number(scale_cut = cut_short_scale())) +
   labs(
@@ -322,7 +323,9 @@ Fig 3. Property damage due to hurricanes each year in the 21st century by state 
 
 
 ```{r, echo = FALSE, message=FALSE, warning=FALSE}
-#table for storm damage
+#MARIE
+
+#table for highest amounts of storm damage
 
 total_damages_21 <- read_csv("data/total_damages_21.csv")
 
