@@ -349,7 +349,7 @@ Table 1. Top 10 storm types with the highest property damage in the United State
 
 Though this dataset is a great public resource, there are still factors that limited our analysis. For example, as was already touched on in the map section, we were unable to display any weather events that did not have a coordinate location assigned to them. This resulted in our map of storms not representing major types of disasters, like hurricanes, wildfires, or heat waves. Though we attempted to combat this by manually adding two high-fatality events (Hurricane Katrina and the 2023 Arizona heatwave), in an extended study of fatal storms and weather events we would hope to include all categories. This could be accomplished by bringing in other datasets, with more complete location data for every type of event, which we could then combine with our data frame.
 
-In addition, we are of course limited by the fact that the data only represents weather events that the NOAA was able to record. The coverage pre-1996 is comparatively very barebones, as they were primarily focused on tracking tornadoes, making it difficult to come to conclusive findings about the entire timespan.
+In addition, we are of course limited by the fact that the data only represents weather events that the NOAA was able to record. The coverage pre-1996 is comparatively very barebones, as they were primarily focused on tracking tornadoes, making it difficult to come to conclusive findings about the entire timespan. Finally, the NOAA did not provide specific methodology on how they collected their data. This means that it is possible that not all fatalities and property damage is provided.
 
 
 # Conclusion
