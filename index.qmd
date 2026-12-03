@@ -165,7 +165,7 @@ For fatal weather events that had given origin points in the NOAA data set, we c
 It should be noted that due to the constraint that NOAA had to provide a location coordinate for the event to be plotted on the map, some deadly storms and storm types are not plotted below. For example, Katrina was not the only deadly hurricane. We manually put in Katrina's location data, so we could see it compared to other deadly storms. Still, this visualization allows one to see spatially and temporally fatal storms in the US.     
 
 ```{r, echo: false, message=FALSE}
-storm <- read_csv("data/spatial_storm.csv")
+storm <- read_csv("data/spatial_storm.csv") #parker
 
 storm_spatial <- storm |> st_as_sf(coords = c("BEGIN_LON", "BEGIN_LAT"), crs = 4326)      
 
