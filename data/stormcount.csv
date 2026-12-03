@@ -90,12 +90,12 @@ YEAR,EVENT_TYPE2,n
 1999,Cold,7
 1999,Floods,45
 1999,Heat,144
-1999,Lightning,40
+1999,Lightning,41
 1999,Other,44
 1999,Rip Current,21
 1999,Snowstorms,24
 1999,Tornado,34
-1999,Winds,44
+1999,Winds,45
 2000,Cold,25
 2000,Floods,29
 2000,Heat,93
@@ -106,14 +106,14 @@ YEAR,EVENT_TYPE2,n
 2000,Tornado,14
 2000,Winds,49
 2001,Cold,4
-2001,Floods,31
+2001,Floods,34
 2001,Heat,89
 2001,Lightning,39
 2001,Other,32
 2001,Rip Current,41
-2001,Snowstorms,13
+2001,Snowstorms,17
 2001,Tornado,19
-2001,Winds,29
+2001,Winds,36
 2002,Cold,7
 2002,Floods,36
 2002,Heat,69
@@ -123,42 +123,42 @@ YEAR,EVENT_TYPE2,n
 2002,Snowstorms,9
 2002,Tornado,28
 2002,Winds,36
-2003,Cold,21
-2003,Floods,41
+2003,Cold,22
+2003,Floods,49
 2003,Heat,31
-2003,Lightning,38
-2003,Other,37
+2003,Lightning,39
+2003,Other,41
 2003,Rip Current,34
-2003,Snowstorms,14
-2003,Tornado,20
-2003,Winds,25
+2003,Snowstorms,23
+2003,Tornado,21
+2003,Winds,37
 2004,Cold,34
-2004,Floods,55
+2004,Floods,61
 2004,Heat,6
 2004,Lightning,29
-2004,Other,48
+2004,Other,50
 2004,Rip Current,28
-2004,Snowstorms,9
-2004,Tornado,19
-2004,Winds,35
+2004,Snowstorms,10
+2004,Tornado,20
+2004,Winds,42
 2005,Cold,24
-2005,Floods,28
+2005,Floods,33
 2005,Heat,55
 2005,Lightning,30
-2005,Other,50
+2005,Other,52
 2005,Rip Current,31
-2005,Snowstorms,19
-2005,Tornado,10
-2005,Winds,19
+2005,Snowstorms,23
+2005,Tornado,11
+2005,Winds,22
 2006,Cold,19
-2006,Floods,51
-2006,Heat,72
+2006,Floods,54
+2006,Heat,80
 2006,Lightning,43
 2006,Other,29
 2006,Rip Current,25
-2006,Snowstorms,23
+2006,Snowstorms,27
 2006,Tornado,25
-2006,Winds,47
+2006,Winds,49
 2007,Cold,79
 2007,Floods,66
 2007,Heat,66
@@ -243,7 +243,7 @@ YEAR,EVENT_TYPE2,n
 2016,Cold,65
 2016,Floods,81
 2016,Heat,64
-2016,Lightning,40
+2016,Lightning,41
 2016,Other,59
 2016,Rip Current,44
 2016,Snowstorms,34
@@ -252,43 +252,43 @@ YEAR,EVENT_TYPE2,n
 2017,Cold,49
 2017,Floods,57
 2017,Heat,56
-2017,Lightning,20
-2017,Other,58
+2017,Lightning,21
+2017,Other,72
 2017,Rip Current,56
 2017,Snowstorms,17
 2017,Tornado,18
 2017,Winds,56
 2018,Cold,89
-2018,Floods,69
+2018,Floods,70
 2018,Heat,203
-2018,Lightning,21
+2018,Lightning,22
 2018,Other,68
 2018,Rip Current,55
 2018,Snowstorms,24
 2018,Tornado,11
-2018,Winds,57
+2018,Winds,68
 2019,Cold,85
-2019,Floods,76
+2019,Floods,77
 2019,Heat,157
 2019,Lightning,19
 2019,Other,49
 2019,Rip Current,56
 2019,Snowstorms,31
-2019,Tornado,14
+2019,Tornado,16
 2019,Winds,56
 2020,Cold,53
 2020,Floods,43
 2020,Heat,119
-2020,Lightning,16
+2020,Lightning,19
 2020,Other,72
 2020,Rip Current,65
 2020,Snowstorms,21
 2020,Tornado,27
-2020,Winds,53
-2021,Cold,81
-2021,Floods,89
+2020,Winds,54
+2021,Cold,83
+2021,Floods,90
 2021,Heat,176
-2021,Lightning,13
+2021,Lightning,16
 2021,Other,69
 2021,Rip Current,87
 2021,Snowstorms,30
@@ -297,34 +297,34 @@ YEAR,EVENT_TYPE2,n
 2022,Cold,60
 2022,Floods,45
 2022,Heat,223
-2022,Lightning,16
+2022,Lightning,17
 2022,Other,58
 2022,Rip Current,61
 2022,Snowstorms,35
-2022,Tornado,14
+2022,Tornado,15
 2022,Winds,54
 2023,Cold,40
-2023,Floods,58
+2023,Floods,59
 2023,Heat,232
-2023,Lightning,15
+2023,Lightning,16
 2023,Other,41
 2023,Rip Current,76
 2023,Snowstorms,12
-2023,Tornado,32
+2023,Tornado,33
 2023,Winds,66
 2024,Cold,60
 2024,Floods,76
 2024,Heat,182
 2024,Lightning,16
-2024,Other,79
+2024,Other,80
 2024,Rip Current,58
 2024,Snowstorms,26
-2024,Tornado,29
+2024,Tornado,30
 2024,Winds,75
 2025,Cold,49
 2025,Floods,79
 2025,Heat,147
-2025,Lightning,18
+2025,Lightning,21
 2025,Other,44
 2025,Rip Current,39
 2025,Snowstorms,25

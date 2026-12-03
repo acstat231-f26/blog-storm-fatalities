@@ -249,7 +249,7 @@ allfatalstorms <- storm_fatal_format |>
                                             "Avalanche")
                                   ))  
 
-
+write_csv(allfatalstorms, "../data/allfatalstorms.csv")
 
 
 #same as Marie did (line 51) but for all details
