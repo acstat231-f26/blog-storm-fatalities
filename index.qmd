@@ -197,7 +197,7 @@ leaflet() |>
 
 # Property Damage by Storms per Year
 
-Information pertaining to the total property damage by each storm was also included in the public records. From 1950 to 2026, Texas had the highest property damage, followed by Louisiana and Florida, mainly caused by hurricanes, floods, and tornados. (Fig. 1). These three states also have a substantially higher property damages compared to the remaining higher-damaged states. This is an expected result, since all three are along the coast and therefore would be subjected to these storms, particularly hurricanes and flooding. Opposing these are the areas with the least amount of property damage caused by storms: the District of Columbia, Rhode Island, and Deleware (Fig. 2). Once again, this is an expected result since these are geographically small and therefore contain less infrastructure for a storm to impact. 
+Information pertaining to the total property damage by each storm was also included in the public records. From 1950 to 2024, Texas had the highest property damage, followed by Louisiana and Florida, mainly caused by hurricanes, floods, and tornados. (Fig. 1). These three states also have a substantially higher property damages compared to the remaining higher-damaged states. This is an expected result, since all three are along the coast and therefore would be subjected to these storms, particularly hurricanes and flooding. Opposing these are the areas with the least amount of property damage caused by storms: the District of Columbia, Rhode Island, and Deleware (Fig. 2). Once again, this is an expected result since these are geographically small and therefore contain less infrastructure for a storm to impact. 
 
 ```{r, echo = FALSE, message=FALSE, warning=FALSE}
 #MARIE
