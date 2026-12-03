@@ -29,7 +29,7 @@ library(viridis)
 There are 77 files for each dataframe, so I needed to figure out a way to make a vector for them. That way read_csv could read all 77 and put them together already: https://www.rdocumentation.org/packages/base/versions/3.6.2/topics/list.files. 
 
 ```{r}
-list.files("../raw_data")
+list.files("../raw_data") #parker
 
 details_files <- list.files("../raw_data", pattern = "^details.*\\.csv$", full.names = TRUE)
 length(details_files)
@@ -149,7 +149,7 @@ write_csv(damages_state, "../data/damages_state.csv")
 ```
 
 ```{r}
-#code for mapping fatalities
+#code for mapping fatalities #parker
 data_geo_start <- storm_fatal_format |>
   mutate(BEGIN_LON = ifelse(EVENT_ID==5475622, -89, BEGIN_LON), #add Katrina
          BEGIN_LAT = ifelse(EVENT_ID==5475622, 28, BEGIN_LAT)) |>
@@ -177,7 +177,8 @@ write_csv(data_geo_start, "../data/FINAL_wrangled_storm.csv")
 ```
 
 ```{r}
-storm_time <- read_csv("../data/FINAL_wrangled_storm.csv") |>
+#parker
+storm_time <- read_csv("../data/FINAL_wrangled_storm.csv") |> 
   filter(contiguous_us) |>
   arrange(fatal_date) |> 
   mutate(
