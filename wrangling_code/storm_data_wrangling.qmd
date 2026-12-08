@@ -35,7 +35,7 @@ details_files <- list.files("../raw_data", pattern = "^details.*\\.csv$", full.n
 length(details_files)
 
 fatal_files <- list.files("../raw_data", pattern = "^fatal.*\\.csv$", full.names = TRUE)
-length(details_files)
+length(fatal_files)
 
 details_data <- read_csv(details_files)
 
